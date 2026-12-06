@@ -1,37 +1,33 @@
 .foster-page {
   min-height: 100vh;
-  padding: 56px 6%;
-  background: var(--paw-cream);
+  padding: 40px 0 80px;
+  background: var(--bg-page);
   color: var(--text-primary);
 }
 
 .foster-header {
   text-align: center;
-  margin: 0 auto 40px;
+  margin: 0 auto 36px;
   max-width: 680px;
-}
-
-.foster-header p {
-  margin-bottom: 10px;
-  color: var(--paw-blue);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
 .foster-header h1 {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 4vw, 2.7rem);
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-.foster-header span {
-  color: var(--text-secondary);
-  font-size: 1rem;
+.foster-header .paw-lead {
+  margin: 0;
+  text-align: center;
 }
 
 .foster-container {
-  max-width: 1080px;
-  margin: auto;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
   align-items: start;
@@ -42,103 +38,135 @@
   min-width: 0;
   padding: 32px;
   border: 1px solid var(--border-color);
-  border-radius: var(--paw-radius);
+  border-radius: var(--radius-xl);
   background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .foster-form h2 {
-  margin: 0 0 20px;
-  font-family: var(--font-sans);
-  font-size: 1.35rem;
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
-.foster-form label {
-  display: block;
-  margin: 14px 0 6px;
+.foster-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.foster-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.foster-field label {
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
-.foster-form input,
-.foster-form select,
-.foster-form textarea {
+.foster-field input,
+.foster-field select,
+.foster-field textarea {
   width: 100%;
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 11px 14px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  font-size: 0.92rem;
+  border-radius: 14px;
+  font-size: 0.94rem;
   font-family: inherit;
   color: var(--text-primary);
-  background: #fffdf8;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  background: var(--bg-page);
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
 }
 
-.foster-form input:focus,
-.foster-form select:focus,
-.foster-form textarea:focus {
+.foster-field input::placeholder,
+.foster-field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.foster-field input:focus,
+.foster-field select:focus,
+.foster-field textarea:focus {
   border-color: var(--paw-lavender);
   outline: none;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(118, 86, 166, 0.12);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px rgba(118, 86, 166, 0.2);
 }
 
-.foster-form textarea {
+.foster-field textarea {
   resize: vertical;
   min-height: 96px;
 }
 
-.foster-form button {
+.foster-submit-btn {
   width: 100%;
   min-height: 48px;
-  margin-top: 20px;
-  padding: 12px 16px;
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--paw-coral);
-  color: white;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.18s ease, transform 0.18s ease;
+  margin-top: 6px;
 }
 
-.foster-form button:hover {
-  background: var(--paw-coral-hover);
-  transform: translateY(-1px);
+.foster-demo-inline {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
 }
 
+/* Info Card */
 .foster-info {
   padding: 30px;
   border: 1px solid var(--paw-lavender-soft);
-  border-radius: var(--paw-radius);
+  border-radius: var(--radius-xl);
   background: var(--paw-lavender-light);
 }
 
 .foster-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--paw-lavender-soft);
+  color: var(--paw-lavender);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 14px;
-  font-size: 2rem;
-  line-height: 1;
+}
+
+.foster-icon--success {
+  background: var(--paw-green-light);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: var(--paw-green-text);
 }
 
 .foster-info h2 {
   margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
+  font-weight: 500;
 }
 
-.foster-info p {
+.foster-info > p {
   color: var(--text-secondary);
   line-height: 1.6;
+  margin: 0;
 }
 
 .foster-box {
   margin-top: 22px;
   padding: 18px;
-  border: 1px solid rgba(23, 52, 92, 0.08);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
   background: var(--bg-surface);
 }
 
@@ -151,19 +179,39 @@
 .foster-box p {
   margin: 6px 0;
   font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
-@media (max-width: 800px) {
-  .foster-container {
-    grid-template-columns: 1fr;
-  }
+.foster-empty-note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* ── Success / submitted state ───────────────────────────── */
+.foster-empty-note svg {
+  flex-shrink: 0;
+  color: var(--paw-lavender);
+}
+
+/* Success State */
+.foster-success-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
 
 .foster-success-state {
   text-align: center;
-  padding: 32px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .foster-success-message {
@@ -172,37 +220,52 @@
 }
 
 .foster-demo-note {
-  margin-bottom: 24px;
+  margin: 0 0 24px;
   color: var(--text-muted);
   font-size: 0.82rem;
 }
 
-.foster-back-btn {
-  display: inline-block;
-  padding: 13px 28px;
-  border-radius: var(--radius-md);
-  background: var(--paw-coral);
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.94rem;
-  font-family: inherit;
-  transition: background-color 0.18s ease, transform 0.15s ease;
+.foster-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
-.foster-back-btn:hover {
-  background: var(--paw-coral-hover);
-  transform: translateY(-1px);
+@media (max-width: 860px) {
+  .foster-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .foster-page {
-    padding: 36px 16px;
+    padding: 24px 0 60px;
   }
 
   .foster-form,
   .foster-info {
-    padding: 22px;
+    padding: 22px 18px;
+  }
+
+  .foster-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foster-success-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .foster-success-actions .paw-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foster-field input,
+  .foster-field select,
+  .foster-field textarea {
+    transition: none;
   }
 }
