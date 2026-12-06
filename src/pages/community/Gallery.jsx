@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react';
+import { Camera, Clock, Heart, Trash2, X } from 'lucide-react';
 import PawPatternBackground from '../../components/PawPatternBackground';
 import heroImg from '../../assets/hero.png';
 import miloBefore from '../../assets/miloBefore.jpg';
@@ -446,19 +447,16 @@ export default function Gallery() {
 
           {/* ── Page Header ── */}
           <header className="paw-scrapbook-header">
-            <div className="paw-header-stamp" aria-hidden="true">
-              <span>MEMORIES ALBUM</span>
-            </div>
+            <span className="paw-kicker paw-kicker--coral">Memories Album</span>
 
             <h1 className="paw-scrapbook-title">
-              Community Memories &amp; Rescue Stories
+              Community Memories &amp; <span className="paw-accent">Rescue Stories</span>
             </h1>
 
-            <p className="paw-scrapbook-subtitle">
+            <p className="paw-lead paw-scrapbook-subtitle">
               Little moments, big memories — see the stories shared by the PawConnect community.
               Rescue stories show real journeys from rescue to recovery.
             </p>
-
           </header>
 
           {/* ── Category Filter Tabs ── */}
@@ -484,11 +482,14 @@ export default function Gallery() {
           <main className="paw-scrapbook-grid">
             {filteredMemories.length === 0 ? (
               <div className="paw-scrapbook-empty">
+                <span className="paw-empty-icon" aria-hidden="true">
+                  <Camera size={28} strokeWidth={1.8} />
+                </span>
                 <h3>No memories in this category yet</h3>
-                <p>Be the first to share a story in {activeFilter}!</p>
+                <p>Share a happy tail or rescue update to start the {activeFilter} album.</p>
                 <button
                   type="button"
-                  className="paw-btn-primary"
+                  className="paw-btn paw-btn--primary"
                   onClick={() => setIsShareModalOpen(true)}
                 >
                   Share Your Story
@@ -507,11 +508,13 @@ export default function Gallery() {
                     tabIndex={0}
                     role="button"
                     aria-label={`View memory for ${item.petName}`}
-                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setSelectedMemory(item); }}
+                    onKeyDown={e => {
+                      if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        setSelectedMemory(item);
+                      }
+                    }}
                   >
-                    {/* Decorative Tape Strip */}
-                    <div className={`paw-tape-strip ${item.tapeStyle}`} aria-hidden="true" />
-
                     {/* Delete button only for user-created stories */}
                     {item.isUserCreated && (
                       <button
@@ -521,10 +524,7 @@ export default function Gallery() {
                         aria-label={`Delete memory ${item.petName}`}
                         title="Delete memory"
                       >
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <polyline points="3 6 5 6 21 6"></polyline>
-                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                        </svg>
+                        <Trash2 size={13} strokeWidth={2.2} aria-hidden="true" />
                         <span>Delete</span>
                       </button>
                     )}
@@ -565,8 +565,14 @@ export default function Gallery() {
                           className={`paw-like-btn ${isLiked ? 'paw-like-btn--active' : ''}`}
                           onClick={(e) => toggleLike(e, item.id)}
                           aria-label={`Like story by ${item.author}`}
+                          aria-pressed={Boolean(isLiked)}
                         >
-                          <span className="paw-like-heart">{isLiked ? '♥' : '♡'}</span>
+                          <Heart
+                            size={14}
+                            strokeWidth={2.2}
+                            fill={isLiked ? 'currentColor' : 'none'}
+                            aria-hidden="true"
+                          />
                           <span className="paw-like-count">{item.likes}</span>
                         </button>
                       </div>
@@ -586,7 +592,7 @@ export default function Gallery() {
               </p>
               <button
                 type="button"
-                className="paw-btn-primary paw-cta-btn"
+                className="paw-btn paw-btn--primary paw-cta-btn"
                 onClick={() => setIsShareModalOpen(true)}
               >
                 <span>Share Your Story</span>
@@ -597,13 +603,11 @@ export default function Gallery() {
           {/* ── Volunteer Opportunities Section ── */}
           <section className="paw-volunteer-section" aria-labelledby="volunteer-heading">
             <div className="paw-volunteer-header">
-              <div className="paw-header-stamp" aria-hidden="true">
-                <span>GET INVOLVED</span>
-              </div>
+              <span className="paw-kicker paw-kicker--coral">Get Involved</span>
               <h2 id="volunteer-heading" className="paw-volunteer-title">
-                Volunteer with PawConnect
+                Volunteer with <span className="paw-accent">PawConnect</span>
               </h2>
-              <p className="paw-volunteer-subtitle">
+              <p className="paw-lead paw-volunteer-subtitle">
                 Every paw saved takes a village. Discover ways you can make a real difference —
                 whether you have one hour or one month to give.
               </p>
@@ -619,18 +623,17 @@ export default function Gallery() {
                   tabIndex={0}
                   aria-expanded={volunteerInterest === role.id}
                   onKeyDown={e => {
-                    if (e.key === 'Enter' || e.key === ' ')
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
                       setVolunteerInterest(volunteerInterest === role.id ? null : role.id);
+                    }
                   }}
                 >
                   <div className="paw-volunteer-body">
                     <h3 className="paw-volunteer-role">{role.title}</h3>
                     <p className="paw-volunteer-desc">{role.description}</p>
                     <span className="paw-volunteer-commitment">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                      </svg>
+                      <Clock size={13} strokeWidth={2.2} aria-hidden="true" />
                       {role.commitment}
                     </span>
                   </div>
@@ -668,7 +671,7 @@ export default function Gallery() {
                 onClick={() => setSelectedMemory(null)}
                 aria-label="Close memory"
               >
-                ✕
+                <X size={16} strokeWidth={2.4} aria-hidden="true" />
               </button>
 
               {/* Rescue story gets before/after in modal; others get single image */}
@@ -790,7 +793,7 @@ export default function Gallery() {
                 onClick={() => setIsShareModalOpen(false)}
                 aria-label="Close form"
               >
-                ✕
+                <X size={16} strokeWidth={2.4} aria-hidden="true" />
               </button>
 
               <div className="paw-share-header">

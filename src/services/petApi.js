@@ -20,7 +20,8 @@ export async function getJson(url, options = {}) {
     }
 
     throw new Error(
-      "Network error. Please check your internet connection."
+      "Network error. Please check your internet connection.",
+      { cause: error }
     );
   }
 

@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import Navbar from './components/navbar';
@@ -9,31 +10,39 @@ import { FavoritesProvider } from './context/FavoritesContext';
 
 import Home from './pages/Home';
 
-import ContactUs from './pages/adoption/ContactUs';
-import HelpCenter from './pages/adoption/HelpCenter';
+const ContactUs = lazy(() => import('./pages/adoption/ContactUs'));
+const HelpCenter = lazy(() => import('./pages/adoption/HelpCenter'));
 
-import Gallery from './pages/community/Gallery';
-import Reviews from './pages/community/Reviews';
-import Supplies from './pages/community/Supplies';
-import Donations from './pages/community/Donations';
+const Gallery = lazy(() => import('./pages/community/Gallery'));
+const Reviews = lazy(() => import('./pages/community/Reviews'));
+const Supplies = lazy(() => import('./pages/community/Supplies'));
+const Donations = lazy(() => import('./pages/community/Donations'));
 
-import PetHome from './pages/pets/PetHome';
-import PetList from './pages/pets/PetList';
-import PetDetails from './pages/pets/PetDetails';
+const PetHome = lazy(() => import('./pages/pets/PetHome'));
+const PetList = lazy(() => import('./pages/pets/PetList'));
+const PetDetails = lazy(() => import('./pages/pets/PetDetails'));
 
-import AdoptionForm from './pages/adoption/AdoptionForm';
-import Login from './pages/adoption/Login';
-import Register from './pages/adoption/Register';
-import Dashboard from './pages/adoption/Dashboard';
+const AdoptionForm = lazy(() => import('./pages/adoption/AdoptionForm'));
+const Login = lazy(() => import('./pages/adoption/Login'));
+const Register = lazy(() => import('./pages/adoption/Register'));
+const Dashboard = lazy(() => import('./pages/adoption/Dashboard'));
 
-import ShelterDashboard from './pages/shelter/ShelterDashboard';
-import ShelterList from './pages/shelter/ShelterList';
-import Foster from './pages/shelter/Foster';
-import RescueRequest from './pages/shelter/RescueRequest';
+const ShelterDashboard = lazy(() => import('./pages/shelter/ShelterDashboard'));
+const ShelterList = lazy(() => import('./pages/shelter/ShelterList'));
+const Foster = lazy(() => import('./pages/shelter/Foster'));
+const RescueRequest = lazy(() => import('./pages/shelter/RescueRequest'));
 
-import PrivacyPolicy from './pages/PrivacyPolicy'; // Privacy Policy Page
-import TermsOfService from './pages/TermsOfService'; // Terms of Service Page
-import NotFound from './pages/NotFound'; // 404 Page
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy')); // Privacy Policy Page
+const TermsOfService = lazy(() => import('./pages/TermsOfService')); // Terms of Service Page
+const NotFound = lazy(() => import('./pages/NotFound')); // 404 Page
+
+function RouteFallback() {
+  return (
+    <div className="paw-route-fallback" role="status" aria-live="polite">
+      Loading page...
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -45,74 +54,76 @@ function App() {
           <WelcomeAuthModal />
 
           <main className="paw-main-content">
-            <Routes>
-              {/* Home */}
-              <Route path="/" element={<Home />} />
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                {/* Home */}
+                <Route path="/" element={<Home />} />
 
-              {/* Pets */}
-              <Route path="/pets" element={<PetHome />} />
-              <Route path="/pet-list" element={<PetList />} />
-              <Route path="/pets/:id" element={<PetDetails />} />
+                {/* Pets */}
+                <Route path="/pets" element={<PetHome />} />
+                <Route path="/pet-list" element={<PetList />} />
+                <Route path="/pets/:id" element={<PetDetails />} />
 
-              {/* Adoption */}
-              <Route path="/adoption" element={<AdoptionForm />} />
-              <Route path="/adoption/login" element={<Login />} />
-              <Route path="/adoption/register" element={<Register />} />
-              <Route path="/adoption/dashboard" element={<Dashboard />} />
+                {/* Adoption */}
+                <Route path="/adoption" element={<AdoptionForm />} />
+                <Route path="/adoption/login" element={<Login />} />
+                <Route path="/adoption/register" element={<Register />} />
+                <Route path="/adoption/dashboard" element={<Dashboard />} />
 
-              {/* Shelters */}
-              <Route
-                path="/shelters"
-                element={<ShelterDashboard />}
-              />
-              <Route path="/shelters/list" element={<ShelterList />} />
-              <Route path="/shelters/foster" element={<Foster />} />
-              <Route path="/shelters/rescue" element={<RescueRequest />} />
+                {/* Shelters */}
+                <Route
+                  path="/shelters"
+                  element={<ShelterDashboard />}
+                />
+                <Route path="/shelters/list" element={<ShelterList />} />
+                <Route path="/shelters/foster" element={<Foster />} />
+                <Route path="/shelters/rescue" element={<RescueRequest />} />
 
-              {/* Rescue */}
-              <Route path="/rescue" element={<RescueRequest />} />
+                {/* Rescue */}
+                <Route path="/rescue" element={<RescueRequest />} />
 
-              {/* Community */}
-              <Route
-                path="/community"
-                element={
-                  <Navigate to="/community/gallery" replace />
-                }
-              />
-              <Route
-                path="/community/gallery"
-                element={<Gallery />}
-              />
-              <Route
-                path="/community/reviews"
-                element={<Reviews />}
-              />
-              <Route
-                path="/community/supplies"
-                element={<Supplies />}
-              />
-              <Route
-                path="/community/donations"
-                element={<Donations />}
-              />
+                {/* Community */}
+                <Route
+                  path="/community"
+                  element={
+                    <Navigate to="/community/gallery" replace />
+                  }
+                />
+                <Route
+                  path="/community/gallery"
+                  element={<Gallery />}
+                />
+                <Route
+                  path="/community/reviews"
+                  element={<Reviews />}
+                />
+                <Route
+                  path="/community/supplies"
+                  element={<Supplies />}
+                />
+                <Route
+                  path="/community/donations"
+                  element={<Donations />}
+                />
 
-              {/* Also support shorter community URLs */}
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/reviews" element={<Reviews />} />
-              <Route path="/supplies" element={<Supplies />} />
-              <Route path="/donations" element={<Donations />} />
+                {/* Also support shorter community URLs */}
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/reviews" element={<Reviews />} />
+                <Route path="/supplies" element={<Supplies />} />
+                <Route path="/donations" element={<Donations />} />
 
-              {/* Support Routes */}
-              <Route path="/contact" element={<ContactUs />} />
-              <Route path="/help" element={<HelpCenter />} />
+                {/* Support Routes */}
+                <Route path="/contact" element={<ContactUs />} />
+                <Route path="/help" element={<HelpCenter />} />
 
-              {/* Legal / Policy Routes */}
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="/terms-of-service" element={<TermsOfService />} />
+                {/* Legal / Policy Routes */}
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/terms-of-service" element={<TermsOfService />} />
 
-              {/* 404 Fallback */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+                {/* 404 Fallback */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
           </main>
 
           <Footer />

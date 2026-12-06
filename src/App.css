@@ -18,3 +18,15 @@
   box-sizing: border-box;
   padding: 0;
 }
+
+.paw-route-fallback {
+  min-height: 45vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+}

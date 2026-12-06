@@ -1,8 +1,20 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Heart, PawPrint } from "lucide-react";
+import { useFavorites } from "../../context/useFavorites";
+import { PETS } from "./petData";
+import "./PetManagement.css";
 
+function ProfileInfoItem({ label, value }) {
+  return (
+    <div className="profile-info-item">
+      <span>{label}</span>
+      <strong>{value || "Not recorded"}</strong>
+    </div>
+  );
+}
 
-function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
+function PetDetailsView({ pet, onBack, isFavorite, onToggleFavorite }) {
   const original = pet.rehabilitation || {};
   const navigate = useNavigate();
 
@@ -16,7 +28,7 @@ function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
     progress: Number(original.progress ?? pet.recoveryProgress ?? 0),
     notes: original.notes || "No updates recorded yet.",
     adoptionReadiness: original.adoptionReadiness || "Assessment in progress",
-    milestones: original.milestones || []
+    milestones: original.milestones || [],
   });
 
   const [milestoneText, setMilestoneText] = useState("");
@@ -34,59 +46,74 @@ function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
       ...previous,
       milestones: [
         ...previous.milestones,
-        { id: `${Date.now()}`, title: text, date: new Date().toLocaleDateString() }
-      ]
+        { id: `${Date.now()}`, title: text, date: new Date().toLocaleDateString() },
+      ],
     }));
 
     setMilestoneText("");
   };
 
-  const Info = ({ label, value }) => (
-    <div className="profile-info-item">
-      <span>{label}</span>
-      <strong>{value || "Not recorded"}</strong>
-    </div>
-  );
-
   return (
-    <main className="pet-profile-page">
-      <button type="button" className="profile-back-button" onClick={onBack}>
-        ← Back to Pets
+    <div className="paw-container pet-profile-page">
+      <button
+        type="button"
+        className="paw-btn paw-btn--ghost profile-back-button"
+        onClick={onBack}
+      >
+        <ArrowLeft size={16} aria-hidden="true" />
+        <span>Back to Pets</span>
       </button>
 
       <section className="profile-hero">
         <img src={pet.image} alt={pet.name} className="profile-pet-image" />
 
         <div className="profile-hero-content">
-          <p className="pet-eyebrow">MEET YOUR POTENTIAL BEST FRIEND</p>
+          <span className="paw-kicker paw-kicker--coral">
+            Meet Your Potential Best Friend
+          </span>
           <h1>{pet.name}</h1>
-          <p>{pet.breed} · {pet.type} · {pet.gender}</p>
-          <p>{pet.age} {pet.age === 1 ? "year" : "years"} old · {pet.location}</p>
+          <p className="profile-meta-line">
+            {pet.breed} · {pet.type} · {pet.gender}
+          </p>
+          <p className="profile-meta-line">
+            {pet.age} {pet.age === 1 ? "year" : "years"} old · {pet.location}
+          </p>
           <p className="profile-shelter">{pet.shelter}</p>
 
-          <span className="adoption-status-badge">
+          <span className="pet-status-tag adoption-status-badge">
             {rehab.adoptionReadiness}
           </span>
 
-          {onToggleFavorite && (
+          <div className="profile-hero-actions">
+            {/* Adoption CTA — leads to the adoption form with this pet pre-selected */}
             <button
               type="button"
-              className="pet-view-button"
-              onClick={() => onToggleFavorite(pet.id)}
+              className="paw-btn paw-btn--primary"
+              onClick={() => navigate(`/adoption?pet=${encodeURIComponent(pet.name)}`)}
             >
-              {isFavorite ? "♥ Saved to favourites" : "♡ Add to favourites"}
+              <span>Apply to Adopt {pet.name}</span>
+              <ArrowRight size={16} aria-hidden="true" />
             </button>
-          )}
 
-          {/* Adoption CTA — leads to the adoption form with this pet pre-selected */}
-          <button
-            type="button"
-            className="pet-view-button"
-            style={{ marginTop: "8px", background: "var(--paw-coral, #FF6B81)", color: "#fff", border: "none" }}
-            onClick={() => navigate(`/adoption?pet=${encodeURIComponent(pet.name)}`)}
-          >
-            Apply to Adopt {pet.name} →
-          </button>
+            {onToggleFavorite && (
+              <button
+                type="button"
+                className={`paw-btn paw-btn--ghost profile-fav-btn ${
+                  isFavorite ? "profile-fav-btn--active" : ""
+                }`}
+                onClick={() => onToggleFavorite(pet.id)}
+                aria-pressed={isFavorite}
+              >
+                <Heart
+                  size={16}
+                  strokeWidth={2.2}
+                  fill={isFavorite ? "currentColor" : "none"}
+                  aria-hidden="true"
+                />
+                <span>{isFavorite ? "Saved to favourites" : "Add to favourites"}</span>
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
@@ -98,27 +125,27 @@ function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
       <section className="profile-section">
         <h2>Medical Information</h2>
         <div className="profile-info-grid">
-          <Info label="Overall health" value={pet.health} />
-          <Info label="Physical condition" value={rehab.physicalCondition} />
-          <Info label="Vaccination status" value={pet.vaccination} />
-          <Info label="Last check-up" value={pet.lastCheckup} />
-          <Info label="Medical history" value={rehab.medicalHistory} />
-          <Info label="Special needs" value={rehab.specialNeeds} />
+          <ProfileInfoItem label="Overall health" value={pet.health} />
+          <ProfileInfoItem label="Physical condition" value={rehab.physicalCondition} />
+          <ProfileInfoItem label="Vaccination status" value={pet.vaccination} />
+          <ProfileInfoItem label="Last check-up" value={pet.lastCheckup} />
+          <ProfileInfoItem label="Medical history" value={rehab.medicalHistory} />
+          <ProfileInfoItem label="Special needs" value={rehab.specialNeeds} />
         </div>
       </section>
 
       <section className="profile-section">
         <h2>Behaviour and Development</h2>
         <div className="profile-info-grid">
-          <Info label="Behaviour assessment" value={rehab.behaviour} />
-          <Info label="Socialization level" value={rehab.socialization} />
-          <Info label="Training progress" value={rehab.training} />
+          <ProfileInfoItem label="Behaviour assessment" value={rehab.behaviour} />
+          <ProfileInfoItem label="Socialization level" value={rehab.socialization} />
+          <ProfileInfoItem label="Training progress" value={rehab.training} />
         </div>
       </section>
 
       <section className="profile-section recovery-profile">
         <div className="recovery-summary-heading">
-          <h2>{pet.name}'s Recovery Journey</h2>
+          <h2>{pet.name}&apos;s Recovery Journey</h2>
           <strong>{rehab.progress}%</strong>
         </div>
 
@@ -193,7 +220,7 @@ function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
               placeholder="e.g. Completed basic socialization"
             />
           </label>
-          <button type="submit" className="pet-view-button">
+          <button type="submit" className="paw-btn paw-btn--primary milestone-submit-btn">
             Add Milestone
           </button>
         </form>
@@ -202,13 +229,97 @@ function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
       <section className="profile-section">
         <h2>Adoption Information</h2>
         <div className="profile-info-grid">
-          <Info label="Shelter" value={pet.shelter} />
-          <Info label="Location" value={pet.location} />
-          <Info label="Adoption status" value={rehab.adoptionReadiness} />
+          <ProfileInfoItem label="Shelter" value={pet.shelter} />
+          <ProfileInfoItem label="Location" value={pet.location} />
+          <ProfileInfoItem label="Adoption status" value={rehab.adoptionReadiness} />
         </div>
       </section>
-    </main>
+    </div>
   );
+}
+
+function PetDetails({ pet: petProp, onBack, isFavorite, onToggleFavorite }) {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { favorites, toggleFavorite } = useFavorites();
+
+  const resolvedPet = useMemo(() => {
+    if (petProp) {
+      return petProp;
+    }
+
+    if (!id) {
+      return null;
+    }
+
+    const normalizedId = String(id).trim().toLowerCase();
+    return (
+      PETS.find((item) => String(item.id).toLowerCase() === normalizedId) || null
+    );
+  }, [petProp, id]);
+
+  const handleBack = onBack || (() => navigate("/pets"));
+  const resolvedIsFavorite =
+    typeof isFavorite === "boolean"
+      ? isFavorite
+      : Boolean(resolvedPet && favorites.includes(resolvedPet.id));
+  const handleToggleFavorite = onToggleFavorite || toggleFavorite;
+
+  const isStandaloneRoute = !petProp;
+
+  if (!resolvedPet) {
+    return (
+      <div className="pet-home">
+        <div className="paw-container pet-profile-page">
+          <button
+            type="button"
+            className="paw-btn paw-btn--ghost profile-back-button"
+            onClick={handleBack}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to Pets</span>
+          </button>
+
+          <div className="pet-empty-state" role="status">
+            <span className="pet-empty-icon" aria-hidden="true">
+              <PawPrint size={28} strokeWidth={1.8} />
+            </span>
+            <h3>Pet profile not found</h3>
+            <p>
+              {id
+                ? `No pet profile matching "${id}" was found.`
+                : "No pet profile was specified."}
+            </p>
+            <div className="pet-empty-actions">
+              <button
+                type="button"
+                className="paw-btn paw-btn--primary"
+                onClick={handleBack}
+              >
+                <span>Browse Pets</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const content = (
+    <PetDetailsView
+      key={resolvedPet.id}
+      pet={resolvedPet}
+      onBack={handleBack}
+      isFavorite={resolvedIsFavorite}
+      onToggleFavorite={handleToggleFavorite}
+    />
+  );
+
+  if (isStandaloneRoute) {
+    return <div className="pet-home">{content}</div>;
+  }
+
+  return content;
 }
 
 export default PetDetails;

@@ -14,8 +14,8 @@ function FooterLink({ to, children }) {
 
 export default function Footer() {
 	return (
-		<footer className="paw-footer">
-			<div className="paw-footer-container">
+		<footer className="paw-footer paw-band">
+			<div className="paw-container paw-footer-container">
 				<section className="paw-footer-brand">
 					<Link to="/" className="paw-footer-logo-link" aria-label="PawConnect home">
 						<img src={logoImg} alt="PawConnect" className="paw-footer-logo" />
@@ -33,7 +33,7 @@ export default function Footer() {
 				</section>
 
 				<section className="paw-footer-group" aria-labelledby="footer-quick-links">
-					<h2 id="footer-quick-links">QUICK LINKS</h2>
+					<h2 id="footer-quick-links" className="paw-kicker paw-kicker--light paw-footer-heading">QUICK LINKS</h2>
 					<FooterLink to="/">Home</FooterLink>
 					<FooterLink to="/pets">Find Pets</FooterLink>
 					<FooterLink to="/shelters">Shelters</FooterLink>
@@ -45,7 +45,7 @@ export default function Footer() {
 				</section>
 
 				<section className="paw-footer-group" aria-labelledby="footer-get-involved">
-					<h2 id="footer-get-involved">GET INVOLVED</h2>
+					<h2 id="footer-get-involved" className="paw-kicker paw-kicker--light paw-footer-heading">GET INVOLVED</h2>
 					<FooterLink to="/adoption">Adopt a Pet</FooterLink>
 					<FooterLink to="/shelters/foster">Become a Foster</FooterLink>
 					<FooterLink to="/shelters/rescue">Request Rescue</FooterLink>
@@ -57,7 +57,7 @@ export default function Footer() {
 				
 				
 				<section className="paw-footer-group" aria-labelledby="footer-support">
-  				<h2 id="footer-support">SUPPORT</h2>
+  				<h2 id="footer-support" className="paw-kicker paw-kicker--light paw-footer-heading">SUPPORT</h2>
 
 					<FooterLink to="/contact">Contact Us</FooterLink>
 					<FooterLink to="/help">Help Center</FooterLink>
@@ -67,14 +67,16 @@ export default function Footer() {
 
 
 				<section className="paw-footer-group paw-footer-contact" aria-labelledby="footer-contact">
-					<h2 id="footer-contact">CONTACT</h2>
+					<h2 id="footer-contact" className="paw-kicker paw-kicker--light paw-footer-heading">CONTACT</h2>
 					<a className={linkClassName} href="mailto:letsconnectpaws@gmail.com">letsconnectpaws@gmail.com</a>
 					<span className="paw-footer-contact-detail">Tricity, Punjab</span>
 				</section>
 			</div>
 
 			<div className="paw-footer-bottom">
-				<p>©2026 PawConnect. Made with <span aria-hidden="true">♥</span> for pets and the people who care for them.</p>
+				<div className="paw-container">
+					<p>©2026 PawConnect. Made with <span aria-hidden="true">♥</span> for pets and the people who care for them.</p>
+				</div>
 			</div>
 		</footer>
 	)

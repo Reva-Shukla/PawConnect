@@ -1,24 +1,23 @@
-
-import { useState } from "react";
+import { ArrowRight, Heart, X } from "lucide-react";
 import dogImage from "../../assets/dog.png";
 import catImage from "../../assets/cat.png";
 
-function getHealthStyle(health) {
+function getHealthTone(health) {
   const h = (health || "").toLowerCase();
-  if (h === "healthy") return { background: "var(--paw-green-light)", color: "var(--paw-green-text)", border: "1px solid rgba(4,120,87,0.16)" };
-  if (h === "recovering") return { background: "var(--paw-yellow-light)", color: "var(--paw-yellow-text)", border: "1px solid rgba(168,91,8,0.16)" };
-  if (h === "under observation") return { background: "var(--paw-lavender-light)", color: "var(--paw-lavender)", border: "1px solid var(--paw-lavender-soft)" };
-  if (h === "critical" || h === "medical care") return { background: "var(--paw-red-light)", color: "var(--paw-red-text)", border: "1px solid rgba(185,28,28,0.16)" };
-  return { background: "var(--paw-lavender-light)", color: "var(--paw-lavender)", border: "1px solid var(--paw-lavender-soft)" };
+  if (h === "healthy") return "ready";
+  if (h === "recovering") return "recovering";
+  if (h === "under observation") return "lavender";
+  if (h === "critical" || h === "medical care") return "medical";
+  return "lavender";
 }
 
-function getAdoptionStyle(readiness) {
+function getAdoptionTone(readiness) {
   const r = (readiness || "").toLowerCase();
-  if (r === "ready for adoption") return { background: "var(--paw-green-light)", color: "var(--paw-green-text)", border: "1px solid rgba(4,120,87,0.16)" };
-  if (r === "medical clearance pending") return { background: "var(--paw-yellow-light)", color: "var(--paw-yellow-text)", border: "1px solid rgba(168,91,8,0.16)" };
-  if (r === "needs further rehabilitation") return { background: "var(--paw-lavender-light)", color: "var(--paw-lavender)", border: "1px solid var(--paw-lavender-soft)" };
-  if (r === "not ready yet") return { background: "var(--paw-red-light)", color: "var(--paw-red-text)", border: "1px solid rgba(185,28,28,0.16)" };
-  return { background: "var(--paw-lavender-light)", color: "var(--paw-lavender)", border: "1px solid var(--paw-lavender-soft)" };
+  if (r === "ready for adoption") return "ready";
+  if (r === "medical clearance pending") return "recovering";
+  if (r === "needs further rehabilitation") return "lavender";
+  if (r === "not ready yet") return "medical";
+  return "lavender";
 }
 
 function getRehabilitation(pet) {
@@ -44,142 +43,11 @@ function PetCard({
   onToggleFavorite,
   isUserAdded = false,
 }) {
-  const [hovered, setHovered] = useState(false);
-
   const rehab = getRehabilitation(pet);
   const hasSpecialNeeds =
     rehab.hasData &&
     pet.rehabilitation?.specialNeeds &&
     !pet.rehabilitation.specialNeeds.toLowerCase().startsWith("none");
-
-const cardStyle = {
-    backgroundColor: "var(--bg-surface, #ffffff)",
-    borderRadius: "20px",
-    overflow: "hidden",
-    padding: 0,
-    minWidth: 0,
-    boxShadow: hovered
-      ? "var(--paw-shadow-hover, 0 10px 24px rgba(23,43,77,0.09))"
-      : "var(--paw-shadow-subtle, 0 4px 16px rgba(23,43,77,0.05))",
-    transform: hovered ? "translateY(-3px)" : "translateY(0)",
-    transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
-    display: "flex",
-    flexDirection: "column",
-    border: "1px solid var(--border-color, #e9e3d8)",
-    position: "relative",
-  };
-
-  const imageWrapStyle = {
-    position: "relative",
-    width: "100%",
-    aspectRatio: "4 / 3",
-    overflow: "hidden",
-    backgroundColor: "var(--paw-lavender-light, #f3e8ff)",
-  };
-
-  const imageStyle = {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    transform: hovered ? "scale(1.03)" : "scale(1)",
-    transition: "transform 0.35s ease",
-    display: "block",
-  };
-
-  const genderBadgeStyle = {
-    position: "absolute",
-    top: "12px",
-    left: "12px",
-    backgroundColor:
-      pet.gender === "Male"
-        ? "var(--paw-blue, #3267a8)"
-        : "var(--paw-coral, #ff7188)",
-    color: "#ffffff",
-    fontSize: "11px",
-    fontWeight: 700,
-    padding: "4px 10px",
-    borderRadius: "9999px",
-    boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-    letterSpacing: "0.02em",
-  };
-
-  const actionButtonStyle = {
-    width: "36px",
-    height: "36px",
-    borderRadius: "50%",
-    border: "none",
-    backgroundColor: "rgba(255,255,255,0.92)",
-    backdropFilter: "blur(4px)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    cursor: "pointer",
-    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-    transition: "transform 0.2s ease, background-color 0.2s ease",
-  };
-
-  const actionContainerStyle = {
-    position: "absolute",
-    top: "12px",
-    right: "12px",
-    display: "flex",
-    gap: "8px",
-    zIndex: 2,
-  };
-
-  const bodyStyle = {
-    padding: "16px 18px 18px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-    flexGrow: 1,
-  };
-
-  const nameStyle = {
-    fontSize: "1.15rem",
-    fontWeight: 750,
-    color: "var(--text-primary, #172B4D)",
-    margin: 0,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "8px",
-  };
-
-  const breedStyle = {
-    fontSize: "0.88rem",
-    color: "var(--text-secondary, #64748B)",
-    margin: 0,
-    fontWeight: 500,
-  };
-
-  const metaRowStyle = {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "8px",
-    fontSize: "0.82rem",
-    color: "var(--text-secondary, #64748B)",
-    margin: "4px 0 8px",
-    flexWrap: "wrap",
-  };
-
-  const viewButtonStyle = {
-    marginTop: "auto",
-    backgroundColor: "var(--paw-coral, #ff7188)",
-    color: "#ffffff",
-    border: "1px solid var(--paw-coral, #ff7188)",
-    borderRadius: "var(--radius-full, 9999px)",
-    padding: "10px 14px",
-    fontSize: "0.88rem",
-    fontWeight: 700,
-    cursor: "pointer",
-    transition: "all 0.2s ease",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "6px",
-  };
 
   const handleDeleteClick = (event) => {
     event.stopPropagation();
@@ -191,18 +59,22 @@ const cardStyle = {
     onToggleFavorite?.(pet.id);
   };
 
+  const healthTone = getHealthTone(pet.health);
+  const adoptionTone = getAdoptionTone(rehab.adoptionReadiness);
+  const vaccinationTone =
+    pet.vaccination === "Fully Vaccinated"
+      ? "ready"
+      : pet.vaccination === "Due for Booster"
+        ? "warn"
+        : "neutral";
+
   return (
-    <div
-      className="paw-card"
-      style={cardStyle}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div style={imageWrapStyle}>
+    <article className="pet-card-item">
+      <div className="pet-card-media">
         <img
           src={pet.image}
           alt={pet.name || "Pet"}
-          style={imageStyle}
+          className="pet-card-img"
           loading="lazy"
           onError={(event) => {
             event.currentTarget.onerror = null;
@@ -211,30 +83,30 @@ const cardStyle = {
           }}
         />
 
-        <span style={genderBadgeStyle}>
+        <span
+          className={`pet-status-tag pet-card-gender ${
+            pet.gender === "Male" ? "pet-card-gender--male" : "pet-card-gender--female"
+          }`}
+        >
           {pet.gender || "Unknown"}
         </span>
 
-        {/* Health status badge on image */}
         {pet.health && (
-          <span style={{
-            position: "absolute", bottom: "10px", right: "10px",
-            ...getHealthStyle(pet.health),
-            fontSize: "11px", fontWeight: 700, padding: "3px 9px", borderRadius: "9999px",
-          }}>{pet.health}</span>
+          <span
+            className={`pet-status-tag pet-status-tag--${healthTone} pet-card-health`}
+          >
+            {pet.health}
+          </span>
         )}
 
-        <div style={actionContainerStyle}>
+        <div className="pet-card-actions-overlay">
           <button
             type="button"
-            style={{
-              ...actionButtonStyle,
-              color: isFavorite
-                ? "var(--paw-coral, #FF6B81)"
-                : "#94A3B8",
-              fontSize: "20px",
-            }}
+            className={`pet-card-icon-btn ${
+              isFavorite ? "pet-card-icon-btn--favorited" : ""
+            }`}
             onClick={handleFavoriteClick}
+            aria-pressed={isFavorite}
             title={
               isFavorite
                 ? `Remove ${pet.name} from favorites`
@@ -246,37 +118,37 @@ const cardStyle = {
                 : `Add ${pet.name} to favorites`
             }
           >
-            {isFavorite ? "♥" : "♡"}
+            <Heart
+              size={17}
+              strokeWidth={2.2}
+              fill={isFavorite ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
           </button>
 
           {isUserAdded && onDelete && (
             <button
               type="button"
-              style={{
-                ...actionButtonStyle,
-                color: "var(--paw-red-text, #DC2626)",
-                fontSize: "15px",
-                fontWeight: 800,
-              }}
+              className="pet-card-icon-btn pet-card-icon-btn--delete"
               onClick={handleDeleteClick}
               title={`Delete ${pet.name}`}
               aria-label={`Delete ${pet.name}`}
             >
-              ✕
+              <X size={16} strokeWidth={2.4} aria-hidden="true" />
             </button>
           )}
         </div>
       </div>
 
-      <div style={bodyStyle}>
-        <div style={nameStyle}>
-          <span>{pet.name}</span>
-          <span className="pet-type-badge">{pet.type}</span>
+      <div className="pet-card-body">
+        <div className="pet-card-title-row">
+          <h3 className="pet-card-name">{pet.name}</h3>
+          <span className="pet-status-tag pet-type-badge">{pet.type}</span>
         </div>
 
-        <p style={breedStyle}>{pet.breed || "Breed unknown"}</p>
+        <p className="pet-card-breed">{pet.breed || "Breed unknown"}</p>
 
-        <div style={metaRowStyle}>
+        <div className="pet-card-meta">
           <span>
             Age: {pet.age ?? 0}{" "}
             {Number(pet.age) === 1 ? "year" : "years"}
@@ -284,47 +156,41 @@ const cardStyle = {
           <span>{pet.location || "Location unavailable"}</span>
         </div>
 
-        <p
-          className="pet-card-description"
-          style={{
-            fontSize: "0.85rem",
-            color: "var(--text-secondary, #64748B)",
-            margin: "0 0 8px",
-          }}
-        >
+        <p className="pet-card-description">
           {pet.description ||
             `${pet.name || "This pet"} is looking for a loving home.`}
         </p>
 
-        {/* Vaccination status */}
         {pet.vaccination && (
-          <div style={{ margin: "1px 0" }}>
-            <span style={{ fontSize: "11px", fontWeight: 600, color: pet.vaccination === "Fully Vaccinated" ? "var(--paw-green-text)" : pet.vaccination === "Due for Booster" ? "var(--paw-yellow-text)" : "var(--paw-lavender)" }}>
+          <div className="pet-card-vaccination">
+            <span className={`pet-vaccination-text pet-vaccination-text--${vaccinationTone}`}>
               Vaccination: {pet.vaccination}
             </span>
           </div>
         )}
 
-        {/* Adoption readiness + special needs badges */}
-        <div style={{ display: "flex", gap: "5px", flexWrap: "wrap", margin: "2px 0" }}>
-          <span style={{ ...getAdoptionStyle(rehab.adoptionReadiness), fontSize: "11px", fontWeight: 700, padding: "3px 9px", borderRadius: "9999px" }}>
+        <div className="pet-card-badges">
+          <span className={`pet-status-tag pet-status-tag--${adoptionTone}`}>
             {rehab.adoptionReadiness}
           </span>
           {hasSpecialNeeds && (
-            <span style={{ fontSize: "11px", fontWeight: 700, padding: "3px 9px", borderRadius: "9999px", background: "#FFF0F2", color: "#FF6B81", border: "1px solid #FFE4E8" }}
-              title={pet.rehabilitation?.specialNeeds}>Special needs</span>
+            <span
+              className="pet-status-tag pet-status-tag--coral"
+              title={pet.rehabilitation?.specialNeeds}
+            >
+              Special needs
+            </span>
           )}
         </div>
 
-        {/* Recovery progress — only shown when rehabilitation data is populated */}
         {rehab.hasData && (
           <section
             className="recovery-summary"
             aria-label={`${pet.name || "Pet"} recovery progress`}
           >
             <div className="recovery-summary-heading">
-              <strong style={{ fontSize: "12px" }}>Recovery Progress</strong>
-              <span style={{ fontSize: "12px", fontWeight: 700 }}>{rehab.progress}%</span>
+              <strong>Recovery Progress</strong>
+              <span>{rehab.progress}%</span>
             </div>
             <div
               className="recovery-progress-track"
@@ -334,20 +200,24 @@ const cardStyle = {
               aria-valuemax={100}
               aria-valuenow={rehab.progress}
             >
-              <div className="recovery-progress-fill" style={{ width: `${rehab.progress}%` }} />
+              <div
+                className="recovery-progress-fill"
+                style={{ width: `${rehab.progress}%` }}
+              />
             </div>
           </section>
         )}
 
         <button
           type="button"
-          style={viewButtonStyle}
+          className="paw-btn paw-btn--primary pet-card-view-btn"
           onClick={() => onViewDetails?.(pet.id)}
         >
-          View profile
+          <span>View profile</span>
+          <ArrowRight size={15} aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </article>
   );
 }
 

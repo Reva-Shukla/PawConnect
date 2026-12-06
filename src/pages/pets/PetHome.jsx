@@ -1,10 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import {
+  ArrowLeft,
+  FilterX,
+  Heart,
+  PawPrint,
+  Plus,
+  Search,
+  SearchX,
+  X,
+} from "lucide-react";
 import { fetchRandomDogImages } from "../../services/petApi";
 
 import PetList from "./PetList";
 import PetDetails from "./PetDetails";
-import { useFavorites } from "../../context/FavoritesContext";
+import { useFavorites } from "../../context/useFavorites";
 
 import {
   PETS,
@@ -52,28 +62,26 @@ function PetHome() {
 
   const [pets, setPets] = useState(() => PETS);
   const searchInputRef = useRef(null);
-  const [dogApiState, setDogApiState] = useState({
-    status: "loading",
-    message: "Loading dog images from the API.",
+  const [dogApiState, setDogApiState] = useState(() => {
+    const dogCount = PETS.filter((pet) => pet.type === "Dog").length;
+    return dogCount === 0
+      ? { status: "empty", message: "No dog records need API images." }
+      : { status: "loading", message: "Loading dog images from the API." };
   });
-  const [searchTerm, setSearchTerm] = useState(
-    () => searchParams.get("search") || ""
-  );
   const [activeFilter, setActiveFilter] = useState("All");
-  const [selectedPetId, setSelectedPetId] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [form, setForm] = useState(createEmptyForm);
+  const [formError, setFormError] = useState("");
 
   const { favorites, toggleFavorite } = useFavorites();
+
+  const searchTerm = searchParams.get("search") || "";
+  const selectedPetId = searchParams.get("pet");
 
   const isFavoritesOnly =
     searchParams.get("favorites") === "true" ||
     searchParams.get("liked") === "true" ||
     searchParams.get("favorites") === "1";
-
-  useEffect(() => {
-    setSearchTerm(searchParams.get("search") || "");
-  }, [searchParams]);
 
   // API-backed enhancement: update only dog-card images.
   // Existing pet records and all non-dog mock data remain unchanged.
@@ -82,7 +90,6 @@ function PetHome() {
     const dogCount = PETS.filter((pet) => pet.type === "Dog").length;
 
     if (dogCount === 0) {
-      setDogApiState({ status: "empty", message: "No dog records need API images." });
       return () => controller.abort();
     }
 
@@ -171,10 +178,36 @@ function PetHome() {
   );
 
   const handleFormChange = (field, value) => {
+    if (formError) setFormError("");
     setForm((previous) => ({
       ...previous,
       [field]: value,
     }));
+  };
+
+  const handleSearchInputChange = (event) => {
+    const value = event.target.value;
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (value.trim()) {
+      nextParams.set("search", value);
+    } else {
+      nextParams.delete("search");
+    }
+
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleViewDetails = (petId) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("pet", petId);
+    setSearchParams(nextParams);
+  };
+
+  const handleClearSelectedPet = () => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("pet");
+    setSearchParams(nextParams);
   };
 
   const handleDelete = (id) => {
@@ -187,7 +220,7 @@ function PetHome() {
     );
 
     if (selectedPetId === id) {
-      setSelectedPetId(null);
+      handleClearSelectedPet();
     }
 
     if (favorites.includes(id)) {
@@ -203,11 +236,10 @@ function PetHome() {
       !form.breed.trim() ||
       !form.location.trim()
     ) {
-      window.alert(
-        "Please enter the pet's name, breed and location."
-      );
+      setFormError("Please enter the pet's name, breed, and location.");
       return;
     }
+    setFormError("");
 
     const newId = `PET-${Date.now()}`;
 
@@ -250,19 +282,19 @@ function PetHome() {
     setForm(createEmptyForm());
     setShowAddForm(false);
     setActiveFilter("All");
-    setSearchTerm("");
-    setSelectedPetId(null);
 
-    if (isFavoritesOnly) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.delete("favorites");
-      nextParams.delete("liked");
-      setSearchParams(nextParams);
-    }
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("pet");
+    nextParams.delete("search");
+    nextParams.delete("favorites");
+    nextParams.delete("liked");
+    setSearchParams(nextParams);
   };
 
   const handleShowAllPets = () => {
     const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("pet");
+    nextParams.delete("search");
     nextParams.delete("favorites");
     nextParams.delete("liked");
 
@@ -286,7 +318,7 @@ function PetHome() {
       <main className="pet-home">
         <PetDetails
           pet={selectedPet}
-          onBack={() => setSelectedPetId(null)}
+          onBack={handleClearSelectedPet}
           isFavorite={favorites.includes(selectedPet.id)}
           onToggleFavorite={toggleFavorite}
         />
@@ -296,142 +328,202 @@ function PetHome() {
 
   return (
     <main className="pet-home">
-      <section className="pet-page-heading">
-        <div>
-          <p className="pet-eyebrow">
-            FIND YOUR NEW BEST FRIEND
-          </p>
+      <div className="paw-container pet-home-shell">
+        <section className="pet-page-heading">
+          <div className="pet-page-heading__copy">
+            <span className="paw-kicker paw-kicker--coral">
+              {isFavoritesOnly ? "Saved Favourites" : "Find Your New Best Friend"}
+            </span>
 
-          <h1>
-            {isFavoritesOnly
-              ? "Your Liked Pets"
-              : "Pets looking for a home"}
-          </h1>
+            <h1>
+              {isFavoritesOnly ? (
+                <>
+                  Your <span className="paw-accent">Liked Pets</span>
+                </>
+              ) : (
+                <>
+                  Pets looking for a <span className="paw-accent">home</span>
+                </>
+              )}
+            </h1>
 
-          <p>
-            {isFavoritesOnly
-              ? "All your saved favorite pet profiles in one place."
-              : "Meet adoptable pets, understand their needs and follow their rehabilitation journey before adoption."}
-          </p>
-
-          {isFavoritesOnly && (
-            <button
-              type="button"
-              className="pet-filter-button active"
-              style={{ marginTop: "14px" }}
-              onClick={handleShowAllPets}
-            >
-              ← Back to All Pets
-            </button>
-          )}
-        </div>
-
-        <button
-          type="button"
-          className="pet-add-button"
-          onClick={() => setShowAddForm(true)}
-        >
-          + Add a Pet
-        </button>
-      </section>
-
-      <section className="pet-search-section">
-        <input
-          ref={searchInputRef}
-          type="search"
-          className="pet-search-input"
-          placeholder="Search by name, breed, shelter or location..."
-          value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
-          aria-label="Search pets"
-        />
-      </section>
-
-      {/* Accessible API state announcements; no visible layout or styling changes. */}
-      <p
-        role="status"
-        aria-live="polite"
-        style={{
-          position: "absolute",
-          width: "1px",
-          height: "1px",
-          padding: 0,
-          margin: "-1px",
-          overflow: "hidden",
-          clip: "rect(0, 0, 0, 0)",
-          whiteSpace: "nowrap",
-          border: 0,
-        }}
-      >
-        {dogApiState.message}
-      </p>
-
-      <section className="pet-catalogue">
-        <div className="pet-filter-row">
-          {FILTERS.map((filter) => (
-            <button
-              type="button"
-              key={filter.value}
-              className={`pet-filter-button ${
-                !isFavoritesOnly &&
-                activeFilter === filter.value
-                  ? "active"
-                  : ""
-              }`}
-              onClick={() =>
-                handleCategoryFilterClick(filter.value)
-              }
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="pet-results-heading">
-          <h2>
-            {filteredPets.length}{" "}
-            {filteredPets.length === 1 ? "pet" : "pets"}{" "}
-            {isFavoritesOnly
-              ? "liked by you"
-              : "looking for a home"}
-          </h2>
-
-          <p>
-            {isFavoritesOnly
-              ? "Showing all your saved favorite pet profiles."
-              : "Open a profile for medical, behaviour and recovery details."}
-          </p>
-        </div>
-
-        <PetList
-          pets={filteredPets}
-          onViewDetails={setSelectedPetId}
-          onDelete={handleDelete}
-          favorites={favorites}
-          onToggleFavorite={toggleFavorite}
-        />
-
-        {filteredPets.length === 0 && (
-          <div className="pet-empty-state">
-            <h3>No pets found</h3>
-            <p>
-              Try another search term or select a different category.
+            <p className="paw-lead">
+              {isFavoritesOnly
+                ? "All your saved favorite pet profiles in one place."
+                : "Meet adoptable pets, understand their needs and follow their rehabilitation journey before adoption."}
             </p>
 
-            <button
-              type="button"
-              className="pet-add-button"
-              onClick={() => {
-                setSearchTerm("");
-                setActiveFilter("All");
-                searchInputRef.current?.focus();
-              }}
-            >
-              Clear filters
-            </button>
+            {isFavoritesOnly && (
+              <button
+                type="button"
+                className="paw-btn paw-btn--ghost pet-back-all-btn"
+                onClick={handleShowAllPets}
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+                <span>Back to All Pets</span>
+              </button>
+            )}
           </div>
-        )}
-      </section>
+
+          <button
+            type="button"
+            className="paw-btn paw-btn--primary pet-add-button"
+            onClick={() => {
+              setFormError("");
+              setShowAddForm(true);
+            }}
+          >
+            <Plus size={16} strokeWidth={2.4} aria-hidden="true" />
+            <span>Add a Pet</span>
+          </button>
+        </section>
+
+        <section className="pet-search-section">
+          <div className="pet-search-field">
+            <Search size={18} strokeWidth={2.2} className="pet-search-icon" aria-hidden="true" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              className="pet-search-input"
+              placeholder="Search by name, breed, shelter or location..."
+              value={searchTerm}
+              onChange={handleSearchInputChange}
+              aria-label="Search pets"
+            />
+          </div>
+        </section>
+
+        {/* Accessible API state announcements; no visible layout or styling changes. */}
+        <p
+          role="status"
+          aria-live="polite"
+          style={{
+            position: "absolute",
+            width: "1px",
+            height: "1px",
+            padding: 0,
+            margin: "-1px",
+            overflow: "hidden",
+            clip: "rect(0, 0, 0, 0)",
+            whiteSpace: "nowrap",
+            border: 0,
+          }}
+        >
+          {dogApiState.message}
+        </p>
+
+        <section className="pet-catalogue">
+          <div className="pet-filter-row" role="tablist" aria-label="Pet categories">
+            {FILTERS.map((filter) => {
+              const isSelected = !isFavoritesOnly && activeFilter === filter.value;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  key={filter.value}
+                  className={`pet-filter-button ${isSelected ? "active" : ""}`}
+                  onClick={() =>
+                    handleCategoryFilterClick(filter.value)
+                  }
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="pet-results-heading">
+            <h2>
+              {filteredPets.length}{" "}
+              {filteredPets.length === 1 ? "pet" : "pets"}{" "}
+              {isFavoritesOnly
+                ? "liked by you"
+                : "looking for a home"}
+            </h2>
+
+            <p>
+              {isFavoritesOnly
+                ? "Showing all your saved favorite pet profiles."
+                : "Open a profile for medical, behaviour and recovery details."}
+            </p>
+          </div>
+
+          <PetList
+            pets={filteredPets}
+            onViewDetails={handleViewDetails}
+            onDelete={handleDelete}
+            favorites={favorites}
+            onToggleFavorite={toggleFavorite}
+            showEmptyState={false}
+          />
+
+          {filteredPets.length === 0 && (
+            <div className="pet-empty-state" role="status">
+              <span className="pet-empty-icon" aria-hidden="true">
+                {pets.length === 0 ? (
+                  <PawPrint size={28} strokeWidth={1.8} />
+                ) : isFavoritesOnly && favorites.length === 0 ? (
+                  <Heart size={28} strokeWidth={1.8} />
+                ) : searchTerm.trim() ? (
+                  <SearchX size={28} strokeWidth={1.8} />
+                ) : (
+                  <FilterX size={28} strokeWidth={1.8} />
+                )}
+              </span>
+
+              <h3>
+                {pets.length === 0
+                  ? "No pets available yet"
+                  : isFavoritesOnly && favorites.length === 0
+                    ? "No favourite pets saved yet"
+                    : searchTerm.trim()
+                      ? `No results for "${searchTerm.trim()}"`
+                      : "No pets match the selected filter"}
+              </h3>
+
+              <p>
+                {pets.length === 0
+                  ? "There are currently no pet profiles listed. Add a pet profile to get started."
+                  : isFavoritesOnly && favorites.length === 0
+                    ? "Tap the heart button on any pet card while browsing to save them here."
+                    : searchTerm.trim()
+                      ? "Try another name, breed, shelter, or location, or clear your search."
+                      : "Try another category or reset to view all available pets."}
+              </p>
+
+              <div className="pet-empty-actions">
+                {pets.length === 0 ? (
+                  <button
+                    type="button"
+                    className="paw-btn paw-btn--primary"
+                    onClick={() => {
+                      setFormError("");
+                      setShowAddForm(true);
+                    }}
+                  >
+                    <Plus size={16} aria-hidden="true" />
+                    <span>Add a Pet</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="paw-btn paw-btn--primary"
+                    onClick={() => {
+                      handleShowAllPets();
+                      searchInputRef.current?.focus();
+                    }}
+                  >
+                    {isFavoritesOnly && favorites.length === 0
+                      ? "Browse all pets"
+                      : "Clear filters & search"}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
 
       {showAddForm && (
         <div
@@ -447,7 +539,7 @@ function PetHome() {
           >
             <div className="pet-modal-heading">
               <div>
-                <p className="pet-eyebrow">PET MANAGEMENT</p>
+                <span className="paw-kicker paw-kicker--lavender">Pet Management</span>
                 <h2 id="add-pet-title">Add a Pet</h2>
               </div>
 
@@ -457,9 +549,15 @@ function PetHome() {
                 onClick={() => setShowAddForm(false)}
                 aria-label="Close form"
               >
-                ×
+                <X size={16} strokeWidth={2.4} aria-hidden="true" />
               </button>
             </div>
+
+            {formError && (
+              <p className="pet-form-error" role="alert">
+                {formError}
+              </p>
+            )}
 
             <form onSubmit={handleAddPet}>
               <div className="pet-form-grid">
@@ -773,7 +871,7 @@ function PetHome() {
               <div className="pet-form-actions">
                 <button
                   type="button"
-                  className="pet-cancel-button"
+                  className="paw-btn paw-btn--ghost"
                   onClick={() => setShowAddForm(false)}
                 >
                   Cancel
@@ -781,7 +879,7 @@ function PetHome() {
 
                 <button
                   type="submit"
-                  className="pet-add-button"
+                  className="paw-btn paw-btn--primary"
                 >
                   Save Pet
                 </button>

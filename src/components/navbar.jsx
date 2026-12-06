@@ -3,19 +3,26 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import logoImg from "../assets/pawconnect-logo.png";
 import "./navbar.css";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isCommunityOpen, setIsCommunityOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const isLoggedIn = Boolean(
     sessionStorage.getItem("pawconnect_demo_authenticated")
   );
   const [searchQuery, setSearchQuery] = useState("");
 
 
-const [isDarkMode, setIsDarkMode] = useState(false);
+const [isDarkMode, setIsDarkMode] = useState(() => {
+  try {
+    return localStorage.getItem("pawconnect-theme") === "dark";
+  } catch {
+    return false;
+  }
+});
 
 useEffect(() => {
   const theme = isDarkMode ? "dark" : "light";
@@ -35,19 +42,34 @@ const toggleTheme = () => {
   const profileMenuRef = useRef(null);
   const profileToggleRef = useRef(null);
 
+  const [prevSearch, setPrevSearch] = useState(location.search);
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+
+  if (location.search !== prevSearch) {
+    setPrevSearch(location.search);
+    const params = new URLSearchParams(location.search);
+    setSearchQuery(params.get("search") || "");
+  }
+
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname);
+    setIsCommunityOpen(false);
+    setIsMobileOpen(false);
+    setIsProfileMenuOpen(false);
+  }
+
   const isCommunityActive = location.pathname.startsWith("/community");
   const isPetsPage = location.pathname === "/pets";
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setSearchQuery(params.get("search") || "");
-  }, [location.search]);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+    };
 
-  useEffect(() => {
-    setIsCommunityOpen(false);
-    setIsMobileOpen(false);
-    setIsProfileMenuOpen(false);
-  }, [location.pathname]);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -141,7 +163,7 @@ const toggleTheme = () => {
   };
 
   return (
-    <header className="paw-navbar">
+    <header className={`paw-navbar ${isScrolled ? "paw-navbar--scrolled" : ""}`}>
       <div className="paw-navbar-container">
         <NavLink
           to="/"
@@ -541,7 +563,7 @@ const toggleTheme = () => {
                 aria-label="Search pets, shelters, breeds, supplies"
               />
 
-              <button type="submit" className="paw-search-btn">
+              <button type="submit" className="paw-btn paw-btn--primary paw-search-btn">
                 Search
               </button>
             </form>

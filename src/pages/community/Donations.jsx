@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowRight, Info } from 'lucide-react'
 import CommunityBackButton from '../../components/CommunityBackButton'
 import PawPatternBackground from '../../components/PawPatternBackground'
 import donationQR from '../../assets/donationQR.jpeg';
@@ -46,9 +47,11 @@ export default function Donations() {
         <CommunityBackButton label="Gallery" fallbackPath="/community/gallery" />
         <div className="donations-container">
         <header className="donations-header">
-          <span className="donations-eyebrow">COMMUNITY GIVING</span>
-          <h1>Help Us Give Them a Better Tomorrow</h1>
-          <p>
+          <span className="paw-kicker paw-kicker--coral">Community Giving</span>
+          <h1>
+            Help Us Give Them a <span className="paw-accent">Better Tomorrow</span>
+          </h1>
+          <p className="paw-lead">
             Your support helps shelters provide food, medical care, vaccinations, safe shelter,
             and rehabilitation for animals waiting for a fresh start.
           </p>
@@ -58,9 +61,16 @@ export default function Donations() {
           <section className="donation-panel" aria-labelledby="donation-form-title">
             <div className="panel-heading">
               <div>
-                <span className="panel-kicker">MAKE A DIFFERENCE</span>
-                <h2 id="donation-form-title">Choose your gift</h2>
+                <span className="paw-kicker paw-kicker--lavender">Record a Pledge</span>
+                <h2 id="donation-form-title">Choose your pledge</h2>
               </div>
+            </div>
+
+            <div className="donation-pledge-notice" role="note">
+              <Info size={16} strokeWidth={2.1} aria-hidden="true" />
+              <span>
+                This form records a donation pledge in your browser only — no live payment is processed.
+              </span>
             </div>
 
             <div className="amount-options" aria-label="Donation amount">
@@ -87,7 +97,7 @@ export default function Donations() {
 
             <form className="donation-form" onSubmit={handleSubmit}>
               <div className="selected-gift" aria-live="polite">
-                <span>Your donation</span>
+                <span>Selected pledge</span>
                 <strong>{displayAmount ? `₹${formatAmount(displayAmount)}` : 'Choose an amount'}</strong>
               </div>
 
@@ -124,41 +134,44 @@ export default function Donations() {
                 <textarea name="message" rows="3" placeholder="Leave a note for the shelter community" />
               </label>
 
-              <button className="donate-button" type="submit">
-                Donate Now <span aria-hidden="true">→</span>
+              <button className="paw-btn paw-btn--primary donate-button" type="submit">
+                <span>Record Donation Pledge</span>
+                <ArrowRight size={16} aria-hidden="true" />
               </button>
 
               {formSubmitted && (
                 <div className="donation-success" role="status">
-                  <strong>Thank you for supporting PawConnect!</strong>
-                  <span>This is a frontend confirmation. Payment integration is coming soon.</span>
+                  <strong>Donation pledge recorded</strong>
+                  <span>
+                    Thank you for pledging your support to PawConnect. No payment was processed — online payment integration is coming soon.
+                  </span>
                 </div>
               )}
             </form>
           </section>
 
           <aside className="upi-panel" aria-labelledby="upi-title">
-            <span className="panel-kicker">ANOTHER WAY TO HELP</span>
-            <h2 id="upi-title">Prefer UPI? Scan to Donate</h2>
-            <p>Use the QR code when payment integration is available.</p>
+            <span className="paw-kicker paw-kicker--lavender">Preview Only</span>
+            <h2 id="upi-title">UPI QR Preview</h2>
+            <p>Live UPI checkout is not active yet. No payment is processed on this page.</p>
             <div className="demo-qr">
               <img
                 src={donationQR}
-                alt="Scan to donate to PawConnect"
+                alt="Preview QR code layout for future PawConnect UPI donations"
                 className="donation-qr-image"
               />
             </div>
             <span className="qr-label">
-              Scan with any supported UPI app to donate
+              Sample preview only — payment gateway integration is pending.
             </span>
           </aside>
         </div>
 
         <section className="impact-section" aria-labelledby="impact-title">
           <div className="section-heading">
-            <span className="panel-kicker">SMALL GIFTS, BIG HEARTS</span>
-            <h2 id="impact-title">Your Donation Makes a Difference</h2>
-            <p>Every contribution can help create a safer, kinder day for an animal in need.</p>
+            <span className="paw-kicker">Small Gifts, Big Hearts</span>
+            <h2 id="impact-title">How Your Pledge Helps</h2>
+            <p className="paw-lead">Every contribution can help create a safer, kinder day for an animal in need.</p>
           </div>
           <div className="impact-grid">
             {IMPACT_ITEMS.map((item) => (
