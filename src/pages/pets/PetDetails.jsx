@@ -1,6 +1,9 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Heart } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Heart, PawPrint } from "lucide-react";
+import { useFavorites } from "../../context/useFavorites";
+import { PETS } from "./petData";
+import "./PetManagement.css";
 
 function ProfileInfoItem({ label, value }) {
   return (
@@ -11,7 +14,7 @@ function ProfileInfoItem({ label, value }) {
   );
 }
 
-function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
+function PetDetailsView({ pet, onBack, isFavorite, onToggleFavorite }) {
   const original = pet.rehabilitation || {};
   const navigate = useNavigate();
 
@@ -233,6 +236,90 @@ function PetDetails({ pet, onBack, isFavorite = false, onToggleFavorite }) {
       </section>
     </div>
   );
+}
+
+function PetDetails({ pet: petProp, onBack, isFavorite, onToggleFavorite }) {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { favorites, toggleFavorite } = useFavorites();
+
+  const resolvedPet = useMemo(() => {
+    if (petProp) {
+      return petProp;
+    }
+
+    if (!id) {
+      return null;
+    }
+
+    const normalizedId = String(id).trim().toLowerCase();
+    return (
+      PETS.find((item) => String(item.id).toLowerCase() === normalizedId) || null
+    );
+  }, [petProp, id]);
+
+  const handleBack = onBack || (() => navigate("/pets"));
+  const resolvedIsFavorite =
+    typeof isFavorite === "boolean"
+      ? isFavorite
+      : Boolean(resolvedPet && favorites.includes(resolvedPet.id));
+  const handleToggleFavorite = onToggleFavorite || toggleFavorite;
+
+  const isStandaloneRoute = !petProp;
+
+  if (!resolvedPet) {
+    return (
+      <div className="pet-home">
+        <div className="paw-container pet-profile-page">
+          <button
+            type="button"
+            className="paw-btn paw-btn--ghost profile-back-button"
+            onClick={handleBack}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to Pets</span>
+          </button>
+
+          <div className="pet-empty-state" role="status">
+            <span className="pet-empty-icon" aria-hidden="true">
+              <PawPrint size={28} strokeWidth={1.8} />
+            </span>
+            <h3>Pet profile not found</h3>
+            <p>
+              {id
+                ? `No pet profile matching "${id}" was found.`
+                : "No pet profile was specified."}
+            </p>
+            <div className="pet-empty-actions">
+              <button
+                type="button"
+                className="paw-btn paw-btn--primary"
+                onClick={handleBack}
+              >
+                <span>Browse Pets</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const content = (
+    <PetDetailsView
+      key={resolvedPet.id}
+      pet={resolvedPet}
+      onBack={handleBack}
+      isFavorite={resolvedIsFavorite}
+      onToggleFavorite={handleToggleFavorite}
+    />
+  );
+
+  if (isStandaloneRoute) {
+    return <div className="pet-home">{content}</div>;
+  }
+
+  return content;
 }
 
 export default PetDetails;

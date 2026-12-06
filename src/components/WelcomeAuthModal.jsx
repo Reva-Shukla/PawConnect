@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PawPrintDoodle from './PawPrintDoodle';
 import './WelcomeAuthModal.css';
@@ -12,15 +12,13 @@ import './WelcomeAuthModal.css';
  */
 export default function WelcomeAuthModal() {
   const navigate = useNavigate();
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    // Check if modal was already dismissed in this session
-    const isDismissed = sessionStorage.getItem('paw_welcome_modal_dismissed');
-    if (!isDismissed) {
-      setIsOpen(true);
+  const [isOpen, setIsOpen] = useState(() => {
+    try {
+      return !sessionStorage.getItem('paw_welcome_modal_dismissed');
+    } catch {
+      return false;
     }
-  }, []);
+  });
 
   // Handle Close / Dismissal
   const handleClose = () => {

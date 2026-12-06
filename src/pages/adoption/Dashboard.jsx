@@ -10,7 +10,7 @@ import {
   PawPrint,
   Search,
 } from "lucide-react";
-import { useFavorites } from "../../context/FavoritesContext";
+import { useFavorites } from "../../context/useFavorites";
 import { PETS } from "../pets/petData";
 import PawPatternBackground from "../../components/PawPatternBackground";
 import "./Dashboard.css";

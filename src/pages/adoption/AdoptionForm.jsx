@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Check, CheckCircle2, PawPrint, SearchX, Sparkles } from "lucide-react";
 import { PETS } from "../pets/petData";
@@ -182,9 +182,11 @@ function validateForm(data) {
 
 function AdoptionForm() {
   const [searchParams] = useSearchParams();
+  const petParam = searchParams.get("pet") || "";
+  const [prevPetParam, setPrevPetParam] = useState(petParam);
 
-  const [formData, setFormData] = useState({
-    petName: "",
+  const [formData, setFormData] = useState(() => ({
+    petName: petParam,
     name: "",
     email: "",
     phone: "",
@@ -192,37 +194,40 @@ function AdoptionForm() {
     reason: "",
     lifestyle: "",
     personality: "",
-  });
+  }));
+
+  if (petParam !== prevPetParam) {
+    setPrevPetParam(petParam);
+    if (petParam) {
+      setFormData((previous) => ({ ...previous, petName: petParam }));
+    }
+  }
 
   const [errors, setErrors] = useState({});
   const [showMatches, setShowMatches] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   // Keep refs to controls so we can focus the first invalid one.
-  const fieldRefs = useRef({});
+  const lifestyleRef = useRef(null);
+  const personalityRef = useRef(null);
+  const petNameRef = useRef(null);
+  const nameRef = useRef(null);
+  const emailRef = useRef(null);
+  const phoneRef = useRef(null);
+  const addressRef = useRef(null);
+  const reasonRef = useRef(null);
 
-  useEffect(() => {
-    const petParam = searchParams.get("pet");
-
-    if (petParam) {
-      setFormData((previous) => ({ ...previous, petName: petParam }));
-    }
-  }, [searchParams]);
-
+  const { lifestyle, personality } = formData;
   const matches = useMemo(() => {
-    if (!formData.lifestyle || !formData.personality) {
+    if (!lifestyle || !personality) {
       return [];
     }
 
     return PETS.map((pet) => ({
       pet,
-      ...calculateMatch(pet, formData),
+      ...calculateMatch(pet, { lifestyle, personality }),
     })).sort((a, b) => b.score - a.score);
-  }, [formData.lifestyle, formData.personality]);
-
-  const setFieldRef = (fieldName) => (element) => {
-    fieldRefs.current[fieldName] = element;
-  };
+  }, [lifestyle, personality]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -253,8 +258,18 @@ function AdoptionForm() {
   };
 
   const focusFirstError = (nextErrors) => {
+    const refMap = {
+      lifestyle: lifestyleRef,
+      personality: personalityRef,
+      petName: petNameRef,
+      name: nameRef,
+      email: emailRef,
+      phone: phoneRef,
+      address: addressRef,
+      reason: reasonRef,
+    };
     const firstInvalidField = Object.keys(nextErrors)[0];
-    fieldRefs.current[firstInvalidField]?.focus();
+    refMap[firstInvalidField]?.current?.focus();
   };
 
   const handleFindMatches = () => {
@@ -391,7 +406,7 @@ function AdoptionForm() {
                   <select
                     id="lifestyle"
                     name="lifestyle"
-                    ref={setFieldRef("lifestyle")}
+                    ref={lifestyleRef}
                     value={formData.lifestyle}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.lifestyle)}
@@ -414,7 +429,7 @@ function AdoptionForm() {
                   <select
                     id="personality"
                     name="personality"
-                    ref={setFieldRef("personality")}
+                    ref={personalityRef}
                     value={formData.personality}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.personality)}
@@ -545,7 +560,7 @@ function AdoptionForm() {
                   placeholder="Choose a pet from your matches"
                   value={formData.petName}
                   onChange={handleChange}
-                  ref={setFieldRef("petName")}
+                  ref={petNameRef}
                   aria-invalid={Boolean(errors.petName)}
                   aria-describedby={errors.petName ? "petName-error" : undefined}
                 />
@@ -560,7 +575,7 @@ function AdoptionForm() {
                     placeholder="Enter your name"
                     value={formData.name}
                     onChange={handleChange}
-                    ref={setFieldRef("name")}
+                    ref={nameRef}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "name-error" : undefined}
                   />
@@ -574,7 +589,7 @@ function AdoptionForm() {
                     placeholder="Enter your email"
                     value={formData.email}
                     onChange={handleChange}
-                    ref={setFieldRef("email")}
+                    ref={emailRef}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "email-error" : undefined}
                   />
@@ -589,7 +604,7 @@ function AdoptionForm() {
                   placeholder="Enter your phone number"
                   value={formData.phone}
                   onChange={handleChange}
-                  ref={setFieldRef("phone")}
+                  ref={phoneRef}
                   aria-invalid={Boolean(errors.phone)}
                   aria-describedby={errors.phone ? "phone-error" : undefined}
                 />
@@ -602,7 +617,7 @@ function AdoptionForm() {
                   placeholder="Enter your address"
                   value={formData.address}
                   onChange={handleChange}
-                  ref={setFieldRef("address")}
+                  ref={addressRef}
                   aria-invalid={Boolean(errors.address)}
                   aria-describedby={errors.address ? "address-error" : undefined}
                 />
@@ -619,7 +634,7 @@ function AdoptionForm() {
                   placeholder="Tell us why you want to adopt this pet"
                   value={formData.reason}
                   onChange={handleChange}
-                  ref={setFieldRef("reason")}
+                  ref={reasonRef}
                   aria-invalid={Boolean(errors.reason)}
                   aria-describedby={errors.reason ? "reason-error" : undefined}
                 />

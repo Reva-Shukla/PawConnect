@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import logoImg from "../assets/pawconnect-logo.png";
 import "./navbar.css";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -42,6 +42,22 @@ const toggleTheme = () => {
   const profileMenuRef = useRef(null);
   const profileToggleRef = useRef(null);
 
+  const [prevSearch, setPrevSearch] = useState(location.search);
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+
+  if (location.search !== prevSearch) {
+    setPrevSearch(location.search);
+    const params = new URLSearchParams(location.search);
+    setSearchQuery(params.get("search") || "");
+  }
+
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname);
+    setIsCommunityOpen(false);
+    setIsMobileOpen(false);
+    setIsProfileMenuOpen(false);
+  }
+
   const isCommunityActive = location.pathname.startsWith("/community");
   const isPetsPage = location.pathname === "/pets";
 
@@ -54,17 +70,6 @@ const toggleTheme = () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setSearchQuery(params.get("search") || "");
-  }, [location.search]);
-
-  useEffect(() => {
-    setIsCommunityOpen(false);
-    setIsMobileOpen(false);
-    setIsProfileMenuOpen(false);
-  }, [location.pathname]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {

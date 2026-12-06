@@ -1,15 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import './CookieBanner.css';
 
 const CookieBanner = () => {
-  const [showBanner, setShowBanner] = useState(false);
-
-  useEffect(() => {
-    const consent = localStorage.getItem('cookieConsent');
-    if (!consent) {
-      setShowBanner(true);
+  const [showBanner, setShowBanner] = useState(() => {
+    try {
+      return !localStorage.getItem('cookieConsent');
+    } catch {
+      return false;
     }
-  }, []);
+  });
 
   const handleAccept = () => {
     localStorage.setItem('cookieConsent', 'accepted');

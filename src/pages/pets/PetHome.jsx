@@ -14,7 +14,7 @@ import { fetchRandomDogImages } from "../../services/petApi";
 
 import PetList from "./PetList";
 import PetDetails from "./PetDetails";
-import { useFavorites } from "../../context/FavoritesContext";
+import { useFavorites } from "../../context/useFavorites";
 
 import {
   PETS,
@@ -62,29 +62,26 @@ function PetHome() {
 
   const [pets, setPets] = useState(() => PETS);
   const searchInputRef = useRef(null);
-  const [dogApiState, setDogApiState] = useState({
-    status: "loading",
-    message: "Loading dog images from the API.",
+  const [dogApiState, setDogApiState] = useState(() => {
+    const dogCount = PETS.filter((pet) => pet.type === "Dog").length;
+    return dogCount === 0
+      ? { status: "empty", message: "No dog records need API images." }
+      : { status: "loading", message: "Loading dog images from the API." };
   });
-  const [searchTerm, setSearchTerm] = useState(
-    () => searchParams.get("search") || ""
-  );
   const [activeFilter, setActiveFilter] = useState("All");
-  const [selectedPetId, setSelectedPetId] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [form, setForm] = useState(createEmptyForm);
   const [formError, setFormError] = useState("");
 
   const { favorites, toggleFavorite } = useFavorites();
 
+  const searchTerm = searchParams.get("search") || "";
+  const selectedPetId = searchParams.get("pet");
+
   const isFavoritesOnly =
     searchParams.get("favorites") === "true" ||
     searchParams.get("liked") === "true" ||
     searchParams.get("favorites") === "1";
-
-  useEffect(() => {
-    setSearchTerm(searchParams.get("search") || "");
-  }, [searchParams]);
 
   // API-backed enhancement: update only dog-card images.
   // Existing pet records and all non-dog mock data remain unchanged.
@@ -93,7 +90,6 @@ function PetHome() {
     const dogCount = PETS.filter((pet) => pet.type === "Dog").length;
 
     if (dogCount === 0) {
-      setDogApiState({ status: "empty", message: "No dog records need API images." });
       return () => controller.abort();
     }
 
@@ -189,6 +185,31 @@ function PetHome() {
     }));
   };
 
+  const handleSearchInputChange = (event) => {
+    const value = event.target.value;
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (value.trim()) {
+      nextParams.set("search", value);
+    } else {
+      nextParams.delete("search");
+    }
+
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleViewDetails = (petId) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("pet", petId);
+    setSearchParams(nextParams);
+  };
+
+  const handleClearSelectedPet = () => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("pet");
+    setSearchParams(nextParams);
+  };
+
   const handleDelete = (id) => {
     if (!window.confirm("Remove this pet from the current list?")) {
       return;
@@ -199,7 +220,7 @@ function PetHome() {
     );
 
     if (selectedPetId === id) {
-      setSelectedPetId(null);
+      handleClearSelectedPet();
     }
 
     if (favorites.includes(id)) {
@@ -261,19 +282,19 @@ function PetHome() {
     setForm(createEmptyForm());
     setShowAddForm(false);
     setActiveFilter("All");
-    setSearchTerm("");
-    setSelectedPetId(null);
 
-    if (isFavoritesOnly) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.delete("favorites");
-      nextParams.delete("liked");
-      setSearchParams(nextParams);
-    }
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("pet");
+    nextParams.delete("search");
+    nextParams.delete("favorites");
+    nextParams.delete("liked");
+    setSearchParams(nextParams);
   };
 
   const handleShowAllPets = () => {
     const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("pet");
+    nextParams.delete("search");
     nextParams.delete("favorites");
     nextParams.delete("liked");
 
@@ -297,7 +318,7 @@ function PetHome() {
       <main className="pet-home">
         <PetDetails
           pet={selectedPet}
-          onBack={() => setSelectedPetId(null)}
+          onBack={handleClearSelectedPet}
           isFavorite={favorites.includes(selectedPet.id)}
           onToggleFavorite={toggleFavorite}
         />
@@ -366,7 +387,7 @@ function PetHome() {
               className="pet-search-input"
               placeholder="Search by name, breed, shelter or location..."
               value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
+              onChange={handleSearchInputChange}
               aria-label="Search pets"
             />
           </div>
@@ -430,7 +451,7 @@ function PetHome() {
 
           <PetList
             pets={filteredPets}
-            onViewDetails={setSelectedPetId}
+            onViewDetails={handleViewDetails}
             onDelete={handleDelete}
             favorites={favorites}
             onToggleFavorite={toggleFavorite}
@@ -489,7 +510,6 @@ function PetHome() {
                     type="button"
                     className="paw-btn paw-btn--primary"
                     onClick={() => {
-                      setSearchTerm("");
                       handleShowAllPets();
                       searchInputRef.current?.focus();
                     }}
