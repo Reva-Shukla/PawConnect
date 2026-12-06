@@ -171,7 +171,7 @@ export default function HeroHighFive({ onExplorePets }) {
           </div>
 
           <h1 className="paw-hero-headline">
-            Find your new best friend.
+            Find your new best <span className="paw-accent">friend.</span>
           </h1>
 
           <p className="paw-hero-subtext">

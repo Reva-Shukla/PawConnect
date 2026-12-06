@@ -1,0 +1,563 @@
+/* ==========================================================================
+   PawConnect Editorial Home Sections
+   ========================================================================== */
+
+.paw-home-sections {
+  background-color: var(--bg-page);
+}
+
+/* Reveal utility */
+.paw-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.55s var(--ease-out);
+}
+
+.paw-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Section A — How it works
+   ========================================================================== */
+
+.paw-how {
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.paw-how__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.paw-how__reveal {
+  display: flex;
+}
+
+.paw-how-card,
+a.paw-how-card,
+:root[data-theme="dark"] a.paw-how-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+}
+
+.paw-how-card:hover,
+a.paw-how-card:hover,
+:root[data-theme="dark"] a.paw-how-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-tint);
+  border-color: var(--paw-blue-soft);
+  color: var(--text-primary);
+}
+
+.paw-how-card:focus-visible,
+a.paw-how-card:focus-visible {
+  outline: 3px solid rgba(118, 86, 166, 0.48);
+  outline-offset: 3px;
+}
+
+.paw-how-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.paw-how-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paw-blue-light);
+  color: var(--paw-blue);
+}
+
+.paw-how-card--coral .paw-how-card__icon {
+  background-color: var(--paw-coral-light);
+  color: var(--paw-coral-hover);
+}
+
+:root[data-theme="dark"] .paw-how-card--coral .paw-how-card__icon {
+  color: var(--band-accent);
+}
+
+.paw-how-card--lavender .paw-how-card__icon {
+  background-color: var(--paw-lavender-light);
+  color: var(--paw-lavender);
+}
+
+.paw-how-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.paw-how-card__num {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--accent-pink);
+  margin-bottom: 8px;
+}
+
+:root[data-theme="dark"] .paw-how-card__num {
+  color: var(--band-accent);
+}
+
+.paw-how-card__title {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.paw-how-card__desc {
+  margin: 0 0 22px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.paw-how-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--paw-blue);
+}
+
+.paw-how-card__cta svg {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.paw-how-card:hover .paw-how-card__cta svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Section B — Beyond adoption (.paw-band)
+   ========================================================================== */
+
+.paw-beyond__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.paw-beyond__reveal {
+  display: flex;
+}
+
+.paw-beyond-card,
+a.paw-beyond-card,
+:root[data-theme="dark"] a.paw-beyond-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background-color: var(--band-bg-raised);
+  border: 1px solid var(--band-border);
+  color: var(--band-text);
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+}
+
+.paw-beyond-card:hover,
+a.paw-beyond-card:hover,
+:root[data-theme="dark"] a.paw-beyond-card:hover {
+  transform: translateY(-4px);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--band-accent);
+  color: var(--band-text);
+}
+
+.paw-beyond-card:focus-visible,
+a.paw-beyond-card:focus-visible {
+  outline: 3px solid var(--band-accent);
+  outline-offset: 3px;
+}
+
+.paw-beyond-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--band-border);
+  color: var(--band-tag);
+  margin-bottom: 18px;
+}
+
+.paw-beyond-card__title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--band-text);
+}
+
+.paw-beyond-card__desc {
+  margin: 0 0 20px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--band-muted);
+  flex: 1;
+}
+
+.paw-beyond-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--band-accent);
+}
+
+.paw-beyond-card__cta svg {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.paw-beyond-card:hover .paw-beyond-card__cta svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Section C — Rescue stories
+   ========================================================================== */
+
+.paw-stories {
+  background-color: var(--bg-page);
+}
+
+.paw-stories__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.paw-stories__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.paw-stories__content .paw-section__title {
+  margin: 0;
+}
+
+.paw-stories__content .paw-lead {
+  margin: 0 0 6px;
+}
+
+.paw-stories__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.paw-stories__media {
+  min-width: 0;
+}
+
+.paw-stories__visual {
+  position: relative;
+  padding: 12px 16px 28px 24px;
+}
+
+.paw-stories__visual figure.paw-stories__figure.paw-stories__figure--main {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.paw-stories__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.paw-stories__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 14px 20px;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.paw-stories__caption-tag {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.paw-stories__caption-text {
+  color: var(--text-secondary);
+}
+
+.paw-stories__visual figure.paw-stories__figure.paw-stories__figure--inset {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  z-index: 3;
+  width: 162px;
+  margin: 0;
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.paw-stories__inset-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.paw-stories__inset-label {
+  padding: 6px 4px 2px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Circular SVG Stamp — rotate ring SVG only, never the icon */
+.paw-stories__stamp {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  z-index: 4;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.paw-stories__stamp-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: pawStampSpin 22s linear infinite;
+}
+
+.paw-stories__stamp-text {
+  fill: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.195em;
+  text-transform: uppercase;
+}
+
+.paw-stories__stamp-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent-pink);
+}
+
+:root[data-theme="dark"] .paw-stories__stamp-icon {
+  color: var(--band-accent);
+}
+
+@keyframes pawStampSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Section D — Rounded Navy CTA Card
+   ========================================================================== */
+
+.paw-cta {
+  padding-top: 12px;
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.paw-cta-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 36px;
+  padding: clamp(32px, 5vw, 52px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--band-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.paw-cta-card__copy {
+  max-width: 560px;
+}
+
+.paw-cta-card__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  color: var(--band-text);
+}
+
+.paw-cta-card__copy .paw-lead {
+  margin: 0;
+}
+
+.paw-cta-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .paw-beyond__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .paw-how__grid,
+  .paw-beyond__grid,
+  .paw-stories__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paw-stories__visual {
+    padding: 8px 8px 26px 8px;
+  }
+
+  .paw-stories__visual figure.paw-stories__figure.paw-stories__figure--inset {
+    width: 128px;
+    left: 14px;
+    bottom: 2px;
+  }
+
+  .paw-stories__stamp {
+    width: 96px;
+    height: 96px;
+    top: -6px;
+    right: 4px;
+  }
+
+  .paw-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paw-cta-card__actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .paw-stories__actions,
+  .paw-cta-card__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .paw-stories__actions .paw-btn,
+  .paw-cta-card__actions .paw-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paw-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .paw-how-card,
+  .paw-beyond-card,
+  .paw-how-card__cta svg,
+  .paw-beyond-card__cta svg {
+    transition: none;
+  }
+
+  .paw-how-card:hover,
+  .paw-beyond-card:hover,
+  .paw-how-card:hover .paw-how-card__cta svg,
+  .paw-beyond-card:hover .paw-beyond-card__cta svg {
+    transform: none;
+  }
+
+  .paw-stories__stamp-ring {
+    animation: none;
+  }
+}

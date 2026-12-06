@@ -160,9 +160,9 @@
 }
 
 .paw-hero-headline {
-  font-size: 2.75rem;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
   font-family: var(--font-display, Georgia, serif);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-primary, #17345c);
   margin: 0 0 14px 0;
   letter-spacing: -0.03em;
@@ -273,10 +273,6 @@
     right: calc(50% - 165px);
   }
 
-  .paw-hero-headline {
-    font-size: 2rem;
-  }
-
   .paw-hero-subtext {
     font-size: 0.95rem;
   }
@@ -332,6 +328,10 @@
 
 :root[data-theme="dark"] .paw-hero-headline {
   color: #f8fafc;
+}
+
+:root[data-theme="dark"] .paw-hero-headline .paw-accent {
+  color: var(--band-accent, #fda4af);
 }
 
 :root[data-theme="dark"] .paw-hero-subtext {
