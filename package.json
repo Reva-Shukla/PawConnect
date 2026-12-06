@@ -10,8 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@reduxjs/toolkit": "^2.16.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.3",
     "recharts": "^3.10.1"
   },

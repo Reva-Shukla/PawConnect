@@ -15,7 +15,13 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
 
 
-const [isDarkMode, setIsDarkMode] = useState(false);
+const [isDarkMode, setIsDarkMode] = useState(() => {
+  try {
+    return localStorage.getItem("pawconnect-theme") === "dark";
+  } catch {
+    return false;
+  }
+});
 
 useEffect(() => {
   const theme = isDarkMode ? "dark" : "light";
