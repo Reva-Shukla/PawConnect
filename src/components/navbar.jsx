@@ -9,6 +9,7 @@ export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isCommunityOpen, setIsCommunityOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const isLoggedIn = Boolean(
     sessionStorage.getItem("pawconnect_demo_authenticated")
   );
@@ -43,6 +44,16 @@ const toggleTheme = () => {
 
   const isCommunityActive = location.pathname.startsWith("/community");
   const isPetsPage = location.pathname === "/pets";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -147,7 +158,7 @@ const toggleTheme = () => {
   };
 
   return (
-    <header className="paw-navbar">
+    <header className={`paw-navbar ${isScrolled ? "paw-navbar--scrolled" : ""}`}>
       <div className="paw-navbar-container">
         <NavLink
           to="/"
@@ -547,7 +558,7 @@ const toggleTheme = () => {
                 aria-label="Search pets, shelters, breeds, supplies"
               />
 
-              <button type="submit" className="paw-search-btn">
+              <button type="submit" className="paw-btn paw-btn--primary paw-search-btn">
                 Search
               </button>
             </form>
