@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowRight, Check, Heart, PackageOpen, X } from 'lucide-react';
 import PawPatternBackground from '../../components/PawPatternBackground';
 import CommunityBackButton from '../../components/CommunityBackButton';
 import './Supplies.css';
@@ -171,11 +172,11 @@ export default function Supplies() {
 
           {/* Header */}
           <header className="supplies-header">
-            <div className="supplies-eyebrow" aria-hidden="true">
-              <span>COMMUNITY GIVING</span>
-            </div>
-            <h1 className="supplies-title">Shelter Supply Wishlist</h1>
-            <p className="supplies-subtitle">
+            <span className="paw-kicker paw-kicker--coral">Community Giving</span>
+            <h1 className="supplies-title">
+              Shelter Supply <span className="paw-accent">Wishlist</span>
+            </h1>
+            <p className="paw-lead supplies-subtitle">
               See what our partner shelters need most right now. Every donated item — from a bag of
               kibble to a toy — helps an animal waiting for a loving home.
             </p>
@@ -219,8 +220,18 @@ export default function Supplies() {
           <main className="supplies-grid">
             {filteredSupplies.length === 0 ? (
               <div className="supplies-empty">
+                <span className="supplies-empty-icon" aria-hidden="true">
+                  <PackageOpen size={28} strokeWidth={1.8} />
+                </span>
                 <h3>No items in this category</h3>
-                <p>Check back soon — shelters update their wishlists regularly.</p>
+                <p>Shelters update their wishlists regularly — check back soon or view all requests.</p>
+                <button
+                  type="button"
+                  className="paw-btn paw-btn--primary"
+                  onClick={() => setActiveCategory('all')}
+                >
+                  Show all items
+                </button>
               </div>
             ) : (
               filteredSupplies.map(item => {
@@ -235,7 +246,12 @@ export default function Supplies() {
                     role="button"
                     tabIndex={0}
                     aria-label={`Supply item: ${item.name}`}
-                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setSelectedItem(item); }}
+                    onKeyDown={e => {
+                      if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        setSelectedItem(item);
+                      }
+                    }}
                   >
                     {/* Urgency Badge */}
                     <span className={`supply-urgency-badge ${urgency.className}`}>
@@ -264,9 +280,7 @@ export default function Supplies() {
 
                     <div className="supply-card-footer">
                       <span className="supply-donated-count">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                        </svg>
+                        <Heart size={13} strokeWidth={2.2} aria-hidden="true" />
                         {item.donatedCount + (isInterested ? 1 : 0)} interested
                       </span>
 
@@ -277,7 +291,14 @@ export default function Supplies() {
                         aria-pressed={isInterested}
                         aria-label={`${isInterested ? 'Remove interest from' : 'Express interest in donating'} ${item.name}`}
                       >
-                        {isInterested ? '✓ I\'m helping!' : 'I can help'}
+                        {isInterested ? (
+                          <>
+                            <Check size={13} strokeWidth={2.5} aria-hidden="true" />
+                            <span>I&apos;m helping!</span>
+                          </>
+                        ) : (
+                          'I can help'
+                        )}
                       </button>
                     </div>
                   </article>
@@ -295,8 +316,9 @@ export default function Supplies() {
                   Collected items at your workplace, school, or neighbourhood? Get in touch with a
                   local shelter to arrange a bulk drop-off.
                 </p>
-                <a href="/shelters" className="supplies-cta-btn" aria-label="Find shelters to drop off supplies">
-                  Find shelters near you →
+                <a href="/shelters" className="paw-btn paw-btn--primary supplies-cta-btn" aria-label="Find shelters to drop off supplies">
+                  <span>Find shelters near you</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </div>
               <div className="supplies-cta-stats">
@@ -341,7 +363,7 @@ export default function Supplies() {
                 onClick={() => setSelectedItem(null)}
                 aria-label="Close supply details"
               >
-                ✕
+                <X size={16} strokeWidth={2.4} aria-hidden="true" />
               </button>
 
               <div className="supplies-modal-header">
@@ -384,10 +406,11 @@ export default function Supplies() {
                   </button>
                   <a
                     href="/shelters"
-                    className="supplies-cta-btn supplies-cta-btn--sm"
+                    className="paw-btn paw-btn--primary supplies-cta-btn supplies-cta-btn--sm"
                     aria-label="Find shelters to coordinate drop-off"
                   >
-                    Find a shelter →
+                    <span>Find a shelter</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </a>
                 </div>
               </div>

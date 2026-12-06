@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MessageSquareHeart, Trash2, X } from "lucide-react";
 import PawPatternBackground from "../../components/PawPatternBackground";
 import CommunityBackButton from "../../components/CommunityBackButton";
 import "./Reviews.css";
@@ -225,17 +226,17 @@ export default function Reviews() {
         >
           {/* Header Section */}
           <header className="paw-reviews-header">
-            <div className="paw-reviews-stamp" aria-hidden="true">
-              <span>COMMUNITY RECOMMENDATIONS</span>
-            </div>
+            <span className="paw-kicker paw-kicker--lavender">
+              Community Recommendations
+            </span>
 
             <h1 className="paw-reviews-title">
-              Community Voices
+              Community <span className="paw-accent">Voices</span>
             </h1>
 
-            <p className="paw-reviews-subtitle">
-              Hear from people who found their perfect companions through
-              PawConnect.
+            <p className="paw-lead paw-reviews-subtitle">
+              Hear from people who found their companions and shared care
+              stories through PawConnect.
             </p>
 
             {/* Overall Rating Summary */}
@@ -291,16 +292,19 @@ export default function Reviews() {
           <main className="paw-reviews-grid">
             {filteredReviews.length === 0 ? (
               <div className="paw-reviews-empty">
+                <span className="paw-reviews-empty-icon" aria-hidden="true">
+                  <MessageSquareHeart size={28} strokeWidth={1.8} />
+                </span>
                 <h3>No reviews in this category yet</h3>
 
                 <p>
-                  Be the first to share your experience in{" "}
-                  {activeFilter === "all" ? "the community" : activeFilter}!
+                  Share your experience to add the first story in{" "}
+                  {activeFilter === "all" ? "the community" : activeFilter}.
                 </p>
 
                 <button
                   type="button"
-                  className="paw-btn-primary"
+                  className="paw-btn paw-btn--primary"
                   onClick={() => setIsWriteModalOpen(true)}
                 >
                   Write a Review
@@ -318,20 +322,7 @@ export default function Reviews() {
                       aria-label={`Delete review by ${item.name}`}
                       title="Delete review"
                     >
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <polyline points="3 6 5 6 21 6" />
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                      </svg>
+                      <Trash2 size={13} strokeWidth={2.2} aria-hidden="true" />
                       <span>Delete</span>
                     </button>
                   )}
@@ -407,7 +398,7 @@ export default function Reviews() {
 
               <button
                 type="button"
-                className="paw-btn-primary paw-cta-btn"
+                className="paw-btn paw-btn--primary paw-cta-btn"
                 onClick={() => setIsWriteModalOpen(true)}
               >
                 Write a Review
@@ -435,7 +426,7 @@ export default function Reviews() {
                 onClick={() => setIsWriteModalOpen(false)}
                 aria-label="Close modal"
               >
-                ✕
+                <X size={16} strokeWidth={2.4} aria-hidden="true" />
               </button>
 
               <div className="paw-modal-form-header">
