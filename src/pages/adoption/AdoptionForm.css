@@ -1,76 +1,98 @@
-
 /* ============================================================
    AdoptionForm.css — PawConnect Adoption Form & Pet Matcher
    ============================================================ */
 
-/* Page wrapper */
-.paw-pattern--butter .adoption-form-page {
+.paw-pattern--butter .adoption-form-page,
+.adoption-form-page {
   min-height: 100vh;
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  background-color: var(--paw-cream);
-  padding: 48px 20px 72px;
+  background-color: var(--bg-page);
+  padding: 40px 0 80px;
   box-sizing: border-box;
-  font-family: var(--font-sans, "Inter", sans-serif);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
 }
 
-/* Main card */
+/* Header */
+.adoption-form-header {
+  max-width: 680px;
+  margin: 0 auto 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.adoption-form-header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.adoption-form-header .paw-lead {
+  margin: 0;
+  text-align: center;
+}
+
+/* Main Card */
 .adoption-form-card {
   width: 100%;
-  max-width: 720px;
-  background: var(--bg-surface, #ffffff);
-  padding: 38px 40px;
-  border-radius: var(--paw-radius, 18px);
-  border: 1px solid rgba(23, 52, 92, 0.09);
-  box-shadow: var(--shadow-sm);
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
   box-sizing: border-box;
-}
-
-.adoption-form-card h1 {
-  margin: 0 0 8px;
-  text-align: center;
-  color: var(--text-primary, #172B4D);
-  font-size: clamp(1.9rem, 4vw, 2.4rem);
-  font-weight: 400;
-}
-
-.adoption-form-card > p {
-  margin: 0 0 32px;
-  text-align: center;
-  color: var(--text-secondary, #64748B);
-  font-size: 14px;
-  line-height: 1.6;
 }
 
 /* Step headings inside form */
 .adoption-form-card h2 {
-  font-family: var(--font-sans);
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
   color: var(--text-primary);
-  text-transform: none;
-  letter-spacing: 0;
-  margin: 28px 0 12px;
+  letter-spacing: -0.025em;
+  margin: 24px 0 14px;
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 10px;
+}
+
+.adoption-form-card form > h2:first-child {
+  margin-top: 0;
 }
 
 /* Form layout */
 .adoption-form-card form {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
 }
 
-/* Labels */
+.adoption-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Field wrapper and validation messages */
+.adoption-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+
 .adoption-form-card label {
-  color: var(--text-primary, #243B53);
-  font-size: 13px;
+  color: var(--text-primary);
+  font-size: 0.88rem;
   font-weight: 600;
-  margin-top: 6px;
-  letter-spacing: 0;
+  margin: 0;
 }
 
 /* Inputs, selects, textareas */
@@ -78,16 +100,19 @@
 .adoption-form-card textarea,
 .adoption-form-card select {
   width: 100%;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md, 10px);
-  background: #fffdf8;
-  color: var(--text-primary, #172B4D);
-  font-size: 14px;
+  border-radius: 14px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.94rem;
   font-family: inherit;
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
 }
 
 .adoption-form-card input {
@@ -101,125 +126,140 @@
 
 .adoption-form-card input::placeholder,
 .adoption-form-card textarea::placeholder {
-  color: var(--text-muted, #94A3B8);
+  color: var(--text-muted);
 }
 
 .adoption-form-card input:focus,
 .adoption-form-card textarea:focus,
 .adoption-form-card select:focus {
   border-color: var(--paw-lavender);
-  background: #ffffff;
+  background: var(--bg-surface);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(118, 86, 166, 0.12);
+  box-shadow: 0 0 0 3px rgba(118, 86, 166, 0.22);
 }
 
-/* Primary action buttons */
-.adoption-form-card button[type="button"],
-.adoption-form-card button[type="submit"] {
+/* Invalid controls */
+.adoption-form-card input[aria-invalid="true"],
+.adoption-form-card textarea[aria-invalid="true"],
+.adoption-form-card select[aria-invalid="true"] {
+  border-color: var(--paw-red);
+  background: var(--paw-red-light);
+}
+
+.adoption-form-card input[aria-invalid="true"]:focus,
+.adoption-form-card textarea[aria-invalid="true"]:focus,
+.adoption-form-card select[aria-invalid="true"]:focus {
+  border-color: var(--paw-red);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+}
+
+/* Inline error text */
+.adoption-field-error {
+  margin: 0;
+  color: var(--paw-red-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Buttons */
+.adoption-match-btn,
+.adoption-submit-btn {
   width: 100%;
-  min-height: 50px;
-  margin-top: 20px;
-  border: none;
-  border-radius: var(--radius-md, 12px);
-  background: var(--paw-coral, #FF6B81);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-  box-shadow: none;
-  letter-spacing: 0.02em;
+  min-height: 48px;
+  margin-top: 6px;
 }
 
-.adoption-form-card button[type="button"]:hover,
-.adoption-form-card button[type="submit"]:hover {
-  background: var(--paw-coral-hover, #F4526C);
-  transform: translateY(-1px);
-  box-shadow: none;
-}
-
-.adoption-form-card button:active {
-  transform: translateY(0);
-}
-
-/* Pet match results */
+/* Pet Match Results */
 .pet-match-results {
-  margin: 20px 0;
+  margin: 12px 0;
   padding: 24px;
-  background: var(--paw-blue-light, #dcebff);
-  border-radius: var(--paw-radius-md, 14px);
-  border: 1px solid var(--paw-blue-soft, #c9ddfa);
+  background: var(--paw-blue-light);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--paw-blue-soft);
 }
 
 .pet-match-results h2 {
-  color: var(--paw-blue, #4F7DF3);
-  border-bottom-color: var(--paw-blue-soft, #c9ddfa);
+  color: var(--paw-blue);
+  border-bottom-color: var(--paw-blue-soft);
   margin-top: 0;
 }
 
 .pet-match-results > p {
-  font-size: 13px;
-  color: var(--text-secondary, #64748B);
-  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 18px;
   text-align: left;
 }
 
-/* Individual pet match card */
+.pet-match-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Individual Pet Match Card */
 .pet-match-card {
-  background: var(--bg-surface, #ffffff);
-  border: 1.5px solid var(--border-color, #DCEEFF);
-  border-radius: var(--radius-md, 12px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
   padding: 16px;
-  margin: 10px 0;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  box-shadow: var(--paw-shadow-subtle, 0 2px 8px rgba(15, 23, 42, 0.05));
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
 }
 
 .pet-match-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--paw-shadow-hover, 0 8px 20px rgba(15, 23, 42, 0.10));
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-tint);
+  border-color: var(--paw-blue-soft);
 }
 
 .pet-match-card--selected {
-  border-color: var(--paw-blue) !important;
-  box-shadow: 0 0 0 3px rgba(50, 103, 168, 0.14) !important;
+  border-color: var(--paw-blue);
+  box-shadow: 0 0 0 3px rgba(50, 103, 168, 0.16);
 }
 
 .pet-match-card img {
   width: 100%;
-  max-height: 180px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-sm, 8px);
+  border-radius: var(--radius-md);
   margin-bottom: 12px;
+  display: block;
 }
 
 .pet-match-card h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary, #172B4D);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
   margin: 0 0 4px;
 }
 
-.pet-match-card p {
-  font-size: 13px;
-  color: var(--text-secondary, #64748B);
-  margin: 0 0 8px;
+.pet-match-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 10px;
 }
 
-/* Match score */
 .pet-match-score {
-  font-size: 13px;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: var(--paw-blue, #4F7DF3);
-  margin-bottom: 6px;
+  color: var(--paw-blue);
+  margin: 0 0 6px;
 }
 
-/* Match progress bar */
 .pet-match-bar-track {
   height: 8px;
-  background: var(--paw-blue-light, #EEF6FF);
-  border-radius: 999px;
+  background: var(--paw-blue-light);
+  border-radius: var(--radius-full);
   overflow: hidden;
   margin-bottom: 10px;
 }
@@ -228,116 +268,133 @@
   height: 100%;
   background: linear-gradient(
     90deg,
-    var(--paw-blue, #4F7DF3),
-    var(--paw-lavender, #9B86EC)
+    var(--paw-blue),
+    var(--paw-lavender)
   );
-  border-radius: 999px;
-  transition: width 0.4s ease;
+  border-radius: var(--radius-full);
+  transition: width 0.35s var(--ease-out);
 }
 
-/* Select pet button */
-.pet-match-card .pet-match-select-btn {
+.pet-match-explanation {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+.pet-match-select-btn {
   width: 100%;
   min-height: 40px;
-  margin-top: 12px;
-  border: 1.5px solid var(--paw-blue, #4F7DF3);
-  border-radius: var(--radius-sm, 8px);
-  background: transparent;
-  color: var(--paw-blue, #4F7DF3);
-  font-size: 13px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-  box-shadow: none;
+  margin-top: auto;
+  padding: 8px 14px;
+  font-size: 0.86rem;
 }
 
-.pet-match-card .pet-match-select-btn:hover {
-  background: var(--paw-blue, #4F7DF3);
-  color: #ffffff;
-  transform: none;
-  box-shadow: none;
-}
-
-.pet-match-card .pet-match-select-btn--selected {
-  background: var(--paw-blue, #4F7DF3);
-  color: #ffffff;
-}
-
-/* Responsive */
-@media (max-width: 700px) {
-  .adoption-form-page {
-    padding: 32px 14px 60px;
-  }
-
-  .adoption-form-card {
-    padding: 28px 22px;
-    border-radius: var(--radius-md, 12px);
-  }
-
-  .adoption-form-card h1 {
-    font-size: 1.6rem;
-  }
-
-  .pet-match-results {
-    padding: 16px;
-  }
-}
-
-/* Field wrapper and validation messages */
-.adoption-field {
+/* Empty State */
+.adoption-empty-state {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  width: 100%;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 28px 20px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-color);
+  background: var(--bg-page);
 }
 
-.adoption-field label {
-  margin-top: 4px;
+.adoption-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--paw-lavender-light);
+  color: var(--paw-lavender);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Invalid controls */
-.adoption-form-card input[aria-invalid="true"],
-.adoption-form-card textarea[aria-invalid="true"],
-.adoption-form-card select[aria-invalid="true"] {
-  border-color: #dc2626;
-  background: #fffafa;
+.adoption-empty-state strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  margin-bottom: 4px;
 }
 
-.adoption-form-card input[aria-invalid="true"]:focus,
-.adoption-form-card textarea[aria-invalid="true"]:focus,
-.adoption-form-card select[aria-invalid="true"]:focus {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
-}
-
-/* Inline error text */
-.adoption-field-error {
+.adoption-empty-state p {
   margin: 0;
-  color: #b91c1c;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.45;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  max-width: 44ch;
 }
 
-/* Submission success feedback */
+/* Submission Success Feedback */
 .adoption-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   margin: 0 0 20px;
   padding: 16px 18px;
-  border: 1px solid #86efac;
-  border-radius: 12px;
-  background: #f0fdf4;
-  color: #166534;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  border-radius: var(--radius-md);
+  background: var(--paw-green-light);
+  color: var(--paw-green-text);
+}
+
+.adoption-success svg {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .adoption-success strong {
   display: block;
-  margin-bottom: 6px;
-  font-size: 15px;
+  margin-bottom: 4px;
+  font-size: 0.94rem;
 }
 
 .adoption-success p {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.86rem;
   line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Dark Mode Focus Tweaks */
+:root[data-theme="dark"] .adoption-form-card input:focus,
+:root[data-theme="dark"] .adoption-form-card textarea:focus,
+:root[data-theme="dark"] .adoption-form-card select:focus {
+  box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .paw-pattern--butter .adoption-form-page,
+  .adoption-form-page {
+    padding: 24px 0 60px;
+  }
+
+  .adoption-form-row,
+  .pet-match-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pet-match-results {
+    padding: 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adoption-form-card input,
+  .adoption-form-card textarea,
+  .adoption-form-card select,
+  .pet-match-card,
+  .pet-match-bar-fill {
+    transition: none;
+  }
+
+  .pet-match-card:hover {
+    transform: none;
+  }
 }

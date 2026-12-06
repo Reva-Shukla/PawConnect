@@ -1,6 +1,7 @@
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight, Check, CheckCircle2, PawPrint, SearchX, Sparkles } from "lucide-react";
 import { PETS } from "../pets/petData";
 import PawPatternBackground from "../../components/PawPatternBackground";
 import "./AdoptionForm.css";
@@ -335,239 +336,301 @@ function AdoptionForm() {
       className="paw-pattern--butter"
     >
       <div className="adoption-form-page">
-        <div className="adoption-form-card">
-        <h1>Find Your Perfect Pet</h1>
-        <p>
-          Tell us about your lifestyle and preferences to discover
-          pets that may suit your home.
-        </p>
-
-        {submitted && (
-          <div className="adoption-success" role="status" tabIndex="-1">
-            <strong>Application completed successfully!</strong>
-            <p>
-              Your form passed validation. The application is currently
-              logged locally; it has not been sent to a shelter or saved
-              to a database.
+        <div className="paw-container">
+          <header className="adoption-form-header">
+            <span className="paw-kicker paw-kicker--coral">Adoption &amp; Matching</span>
+            <h1>
+              Find Your <span className="paw-accent">Perfect Pet</span>
+            </h1>
+            <p className="paw-lead">
+              Tell us about your lifestyle and preferences to discover pets that may suit your home.
             </p>
-          </div>
-        )}
+          </header>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <h2>1. Your lifestyle</h2>
+          <div className="adoption-form-card">
+            {PETS.length === 0 && (
+              <div className="adoption-empty-state" role="status">
+                <span className="adoption-empty-icon" aria-hidden="true">
+                  <PawPrint size={24} strokeWidth={1.9} />
+                </span>
+                <div>
+                  <strong>Pet catalog data is currently unavailable</strong>
+                  <p>
+                    Matching relies on available pet listings. You can still enter a pet name below or browse partner shelters.
+                  </p>
+                </div>
+                <Link to="/shelters/list" className="paw-btn paw-btn--ghost">
+                  Browse Shelters
+                </Link>
+              </div>
+            )}
 
-          <FormField
-            label="Which best describes your lifestyle?"
-            name="lifestyle"
-            error={errors.lifestyle}
-          >
-            <select
-              id="lifestyle"
-              name="lifestyle"
-              ref={setFieldRef("lifestyle")}
-              value={formData.lifestyle}
-              onChange={handleChange}
-              aria-invalid={Boolean(errors.lifestyle)}
-              aria-describedby={errors.lifestyle ? "lifestyle-error" : undefined}
-            >
-              <option value="">Choose your lifestyle</option>
-              {LIFESTYLES.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </FormField>
+            {submitted && (
+              <div className="adoption-success" role="status" tabIndex="-1">
+                <CheckCircle2 size={20} strokeWidth={2.2} aria-hidden="true" />
+                <div>
+                  <strong>Application completed successfully!</strong>
+                  <p>
+                    Your form passed validation. The application is currently
+                    logged locally; it has not been sent to a shelter or saved
+                    to a database.
+                  </p>
+                </div>
+              </div>
+            )}
 
-          <FormField
-            label="What personality would you prefer?"
-            name="personality"
-            error={errors.personality}
-          >
-            <select
-              id="personality"
-              name="personality"
-              ref={setFieldRef("personality")}
-              value={formData.personality}
-              onChange={handleChange}
-              aria-invalid={Boolean(errors.personality)}
-              aria-describedby={
-                errors.personality ? "personality-error" : undefined
-              }
-            >
-              <option value="">Choose a personality</option>
-              {PERSONALITIES.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </FormField>
+            <form onSubmit={handleSubmit} noValidate>
+              <h2>1. Your lifestyle</h2>
 
-          <button type="button" onClick={handleFindMatches}>
-            Find My Pet Matches
-          </button>
+              <div className="adoption-form-row">
+                <FormField
+                  label="Which best describes your lifestyle?"
+                  name="lifestyle"
+                  error={errors.lifestyle}
+                >
+                  <select
+                    id="lifestyle"
+                    name="lifestyle"
+                    ref={setFieldRef("lifestyle")}
+                    value={formData.lifestyle}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.lifestyle)}
+                    aria-describedby={errors.lifestyle ? "lifestyle-error" : undefined}
+                  >
+                    <option value="">Choose your lifestyle</option>
+                    {LIFESTYLES.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </FormField>
 
-          {showMatches && (
-            <section className="pet-match-results">
-              <h2>2. Your Pet Matches</h2>
-              <p>
-                These estimates are based on available pet descriptions
-                and your preferences.
-              </p>
+                <FormField
+                  label="What personality would you prefer?"
+                  name="personality"
+                  error={errors.personality}
+                >
+                  <select
+                    id="personality"
+                    name="personality"
+                    ref={setFieldRef("personality")}
+                    value={formData.personality}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.personality)}
+                    aria-describedby={
+                      errors.personality ? "personality-error" : undefined
+                    }
+                  >
+                    <option value="">Choose a personality</option>
+                    {PERSONALITIES.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </FormField>
+              </div>
 
-              {matches.length === 0 ? (
-                <p>No pets are available to match right now.</p>
-              ) : (
-                matches.slice(0, 6).map(({ pet, score, explanation }) => {
-                  const isSelected = formData.petName === pet.name;
+              <button
+                type="button"
+                className="paw-btn paw-btn--dark adoption-match-btn"
+                onClick={handleFindMatches}
+              >
+                <Sparkles size={16} aria-hidden="true" />
+                <span>Find My Pet Matches</span>
+              </button>
 
-                  return (
-                    <article
-                      key={pet.id}
-                      className={`pet-match-card${
-                        isSelected ? " pet-match-card--selected" : ""
-                      }`}
-                    >
-                      {pet.image && <img src={pet.image} alt={pet.name} />}
+              {showMatches && (
+                <section className="pet-match-results" aria-label="Pet match results">
+                  <h2>2. Your Pet Matches</h2>
+                  <p>
+                    These estimates are based on available pet descriptions
+                    and your preferences.
+                  </p>
 
-                      <h3>{pet.name}</h3>
-                      <p>
-                        {pet.type} · {pet.breed} · {pet.location}
-                      </p>
-
-                      <p className="pet-match-score">
-                        <strong>Estimated match: {score}%</strong>
-                      </p>
-
-                      <div
-                        className="pet-match-bar-track"
-                        role="progressbar"
-                        aria-label={`${pet.name} match percentage`}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={score}
-                      >
-                        <div
-                          className="pet-match-bar-fill"
-                          style={{ width: `${score}%` }}
-                        />
+                  {matches.length === 0 ? (
+                    <div className="adoption-empty-state" role="status">
+                      <span className="adoption-empty-icon" aria-hidden="true">
+                        <SearchX size={24} strokeWidth={1.9} />
+                      </span>
+                      <div>
+                        <strong>No pets are available to match right now</strong>
+                        <p>
+                          Explore the pets directory or partner shelters to see upcoming companions.
+                        </p>
                       </div>
+                      <Link to="/pets" className="paw-btn paw-btn--primary">
+                        Browse Pets
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="pet-match-grid">
+                      {matches.slice(0, 6).map(({ pet, score, explanation }) => {
+                        const isSelected = formData.petName === pet.name;
 
-                      <p>{explanation}</p>
+                        return (
+                          <article
+                            key={pet.id}
+                            className={`pet-match-card${
+                              isSelected ? " pet-match-card--selected" : ""
+                            }`}
+                          >
+                            {pet.image && <img src={pet.image} alt={pet.name} />}
 
-                      <button
-                        type="button"
-                        className={`pet-match-select-btn${
-                          isSelected ? " pet-match-select-btn--selected" : ""
-                        }`}
-                        onClick={() => handleSelectPet(pet)}
-                      >
-                        {isSelected ? "Selected ✓" : "Choose this pet"}
-                      </button>
-                    </article>
-                  );
-                })
+                            <h3>{pet.name}</h3>
+                            <p className="pet-match-meta">
+                              {pet.type} · {pet.breed} · {pet.location}
+                            </p>
+
+                            <p className="pet-match-score">
+                              <strong>Estimated match: {score}%</strong>
+                            </p>
+
+                            <div
+                              className="pet-match-bar-track"
+                              role="progressbar"
+                              aria-label={`${pet.name} match percentage`}
+                              aria-valuemin={0}
+                              aria-valuemax={100}
+                              aria-valuenow={score}
+                            >
+                              <div
+                                className="pet-match-bar-fill"
+                                style={{ width: `${score}%` }}
+                              />
+                            </div>
+
+                            <p className="pet-match-explanation">{explanation}</p>
+
+                            <button
+                              type="button"
+                              className={`paw-btn ${
+                                isSelected
+                                  ? "paw-btn--primary pet-match-select-btn--selected"
+                                  : "paw-btn--ghost"
+                              } pet-match-select-btn`}
+                              onClick={() => handleSelectPet(pet)}
+                            >
+                              {isSelected ? (
+                                <>
+                                  <Check size={15} strokeWidth={2.5} aria-hidden="true" />
+                                  <span>Selected</span>
+                                </>
+                              ) : (
+                                "Choose this pet"
+                              )}
+                            </button>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
               )}
-            </section>
-          )}
 
-          <h2>
-            {showMatches ? "3." : "2."} Your adoption application
-          </h2>
+              <h2>
+                {showMatches ? "3." : "2."} Your adoption application
+              </h2>
 
-          <FormField
-            label="Selected Pet"
-            name="petName"
-            error={errors.petName}
-          >
-            <input
-              id="petName"
-              type="text"
-              name="petName"
-              placeholder="Choose a pet from your matches"
-              value={formData.petName}
-              onChange={handleChange}
-              ref={setFieldRef("petName")}
-              aria-invalid={Boolean(errors.petName)}
-              aria-describedby={errors.petName ? "petName-error" : undefined}
-            />
-          </FormField>
+              <FormField
+                label="Selected Pet"
+                name="petName"
+                error={errors.petName}
+              >
+                <input
+                  id="petName"
+                  type="text"
+                  name="petName"
+                  placeholder="Choose a pet from your matches"
+                  value={formData.petName}
+                  onChange={handleChange}
+                  ref={setFieldRef("petName")}
+                  aria-invalid={Boolean(errors.petName)}
+                  aria-describedby={errors.petName ? "petName-error" : undefined}
+                />
+              </FormField>
 
-          <FormField label="Your Name" name="name" error={errors.name}>
-            <input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="Enter your name"
-              value={formData.name}
-              onChange={handleChange}
-              ref={setFieldRef("name")}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "name-error" : undefined}
-            />
-          </FormField>
+              <div className="adoption-form-row">
+                <FormField label="Your Name" name="name" error={errors.name}>
+                  <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    ref={setFieldRef("name")}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                  />
+                </FormField>
 
-          <FormField label="Email" name="email" error={errors.email}>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={handleChange}
-              ref={setFieldRef("email")}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "email-error" : undefined}
-            />
-          </FormField>
+                <FormField label="Email" name="email" error={errors.email}>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    ref={setFieldRef("email")}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                  />
+                </FormField>
+              </div>
 
-          <FormField label="Phone" name="phone" error={errors.phone}>
-            <input
-              id="phone"
-              type="tel"
-              name="phone"
-              placeholder="Enter your phone number"
-              value={formData.phone}
-              onChange={handleChange}
-              ref={setFieldRef("phone")}
-              aria-invalid={Boolean(errors.phone)}
-              aria-describedby={errors.phone ? "phone-error" : undefined}
-            />
-          </FormField>
+              <FormField label="Phone" name="phone" error={errors.phone}>
+                <input
+                  id="phone"
+                  type="tel"
+                  name="phone"
+                  placeholder="Enter your phone number"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  ref={setFieldRef("phone")}
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? "phone-error" : undefined}
+                />
+              </FormField>
 
-          <FormField label="Address" name="address" error={errors.address}>
-            <textarea
-              id="address"
-              name="address"
-              placeholder="Enter your address"
-              value={formData.address}
-              onChange={handleChange}
-              ref={setFieldRef("address")}
-              aria-invalid={Boolean(errors.address)}
-              aria-describedby={errors.address ? "address-error" : undefined}
-            />
-          </FormField>
+              <FormField label="Address" name="address" error={errors.address}>
+                <textarea
+                  id="address"
+                  name="address"
+                  placeholder="Enter your address"
+                  value={formData.address}
+                  onChange={handleChange}
+                  ref={setFieldRef("address")}
+                  aria-invalid={Boolean(errors.address)}
+                  aria-describedby={errors.address ? "address-error" : undefined}
+                />
+              </FormField>
 
-          <FormField
-            label="Why do you want to adopt?"
-            name="reason"
-            error={errors.reason}
-          >
-            <textarea
-              id="reason"
-              name="reason"
-              placeholder="Tell us why you want to adopt this pet"
-              value={formData.reason}
-              onChange={handleChange}
-              ref={setFieldRef("reason")}
-              aria-invalid={Boolean(errors.reason)}
-              aria-describedby={errors.reason ? "reason-error" : undefined}
-            />
-          </FormField>
+              <FormField
+                label="Why do you want to adopt?"
+                name="reason"
+                error={errors.reason}
+              >
+                <textarea
+                  id="reason"
+                  name="reason"
+                  placeholder="Tell us why you want to adopt this pet"
+                  value={formData.reason}
+                  onChange={handleChange}
+                  ref={setFieldRef("reason")}
+                  aria-invalid={Boolean(errors.reason)}
+                  aria-describedby={errors.reason ? "reason-error" : undefined}
+                />
+              </FormField>
 
-          <button type="submit">Submit Application</button>
-        </form>
+              <button type="submit" className="paw-btn paw-btn--primary adoption-submit-btn">
+                <span>Submit Application</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </PawPatternBackground>
