@@ -13,7 +13,6 @@ import {
 import { useFavorites } from "../../context/FavoritesContext";
 import { PETS } from "../pets/petData";
 import PawPatternBackground from "../../components/PawPatternBackground";
-import "./Adoption.css";
 import "./Dashboard.css";
 
 export default function Dashboard() {

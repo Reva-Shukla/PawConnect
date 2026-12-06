@@ -289,6 +289,25 @@
   }
 }
 
+@media (max-width: 440px) {
+  .paw-scene-wrapper {
+    height: 168px;
+  }
+
+  .paw-animal-container {
+    width: 148px;
+    height: 148px;
+  }
+
+  .paw-dog-container {
+    left: calc(50% - 148px);
+  }
+
+  .paw-cat-container {
+    right: calc(50% - 148px);
+  }
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .paw-animal-container {
