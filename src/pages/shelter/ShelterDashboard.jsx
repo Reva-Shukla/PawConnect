@@ -608,7 +608,7 @@ function ShelterDashboard() {
                       </span>
                       <h3>{activity.title}</h3>
                       <p>{activity.description}</p>
-                      <Link to="/shelters/foster" className="service-card-link">
+<Link to={activity.title === "Food & Supply Support" ? "/community/supplies" : "/shelters/foster"} className="service-card-link">
                         <span>Get Involved</span>
                         <ArrowRight size={15} aria-hidden="true" />
                       </Link>
