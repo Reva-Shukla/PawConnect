@@ -5,10 +5,6 @@ import './footer.css'
 const linkClassName = 'paw-footer-link'
 
 function FooterLink({ to, children }) {
-	if (!to) {
-		return <span className={`${linkClassName} paw-footer-link--inactive`}>{children}</span>
-	}
-
 	return <Link className={linkClassName} to={to}>{children}</Link>
 }
 
@@ -25,11 +21,6 @@ export default function Footer() {
 						PawConnect brings adopters, foster families, volunteers, veterinarians, and animal
 						shelters together to make pet adoption and rescue simpler.
 					</p>
-					<div className="paw-footer-socials" aria-label="Social links">
-						<FooterLink>Instagram</FooterLink>
-						<FooterLink>Facebook</FooterLink>
-						<FooterLink>LinkedIn</FooterLink>
-					</div>
 				</section>
 
 				<section className="paw-footer-group" aria-labelledby="footer-quick-links">

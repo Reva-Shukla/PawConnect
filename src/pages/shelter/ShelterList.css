@@ -102,14 +102,33 @@
 
 .shelter-image-placeholder {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
   width: 100%;
   height: 100%;
+  padding: 20px;
   align-items: center;
   justify-content: center;
-  background: var(--paw-lavender-light);
+  text-align: center;
+  background:
+    radial-gradient(circle at 22% 20%, rgba(255, 113, 136, 0.12), transparent 48%),
+    linear-gradient(135deg, var(--paw-blue-light), var(--paw-lavender-light));
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
+}
+
+.shelter-placeholder-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--paw-lavender);
+  box-shadow: var(--shadow-sm);
 }
 
 .shelter-card-content {
@@ -183,6 +202,7 @@
 
 .shelter-detail-image-wrap {
   min-height: 360px;
+  overflow: hidden;
   background: var(--paw-lavender-light);
 }
 

@@ -15,7 +15,42 @@ import {
 import "./ShelterList.css";
 
 function getShelterImage(shelter) {
-  return shelter.image || null;
+  const candidate =
+    shelter?.image || shelter?.imageUrl || shelter?.img || shelter?.photo;
+  if (typeof candidate !== "string") {
+    return null;
+  }
+  const trimmed = candidate.trim();
+  return trimmed || null;
+}
+
+function ShelterImage({ shelter, className, failed, onError, loading }) {
+  const image = getShelterImage(shelter);
+
+  if (image && !failed) {
+    return (
+      <img
+        className={className}
+        src={image}
+        alt={shelter.name}
+        loading={loading}
+        onError={onError}
+      />
+    );
+  }
+
+  return (
+    <div
+      className="shelter-image-placeholder"
+      role="img"
+      aria-label={`${shelter.name} photo unavailable`}
+    >
+      <span className="shelter-placeholder-icon" aria-hidden="true">
+        <Building2 size={24} strokeWidth={1.8} />
+      </span>
+      <span className="shelter-placeholder-label">Shelter photo unavailable</span>
+    </div>
+  );
 }
 
 function ShelterList() {
@@ -31,7 +66,15 @@ function ShelterList() {
     dispatch(fetchShelters());
   }, [dispatch]);
 
+  const markImageFailed = (key) => {
+    setFailedImageIds((current) =>
+      current[key] ? current : { ...current, [key]: true }
+    );
+  };
+
   if (selectedShelter) {
+    const selectedKey = selectedShelter.id ?? selectedShelter.name;
+
     return (
       <PawPatternBackground intensity="shelter">
         <div className="shelter-list-page">
@@ -47,23 +90,12 @@ function ShelterList() {
 
             <article className="shelter-detail">
               <div className="shelter-detail-image-wrap">
-                {selectedShelter.image && !failedImageIds[selectedShelter.id] ? (
-                  <img
-                    className="shelter-detail-image"
-                    src={selectedShelter.image}
-                    alt={selectedShelter.name}
-                    onError={() =>
-                      setFailedImageIds((current) => ({
-                        ...current,
-                        [selectedShelter.id]: true,
-                      }))
-                    }
-                  />
-                ) : (
-                  <div className="shelter-image-placeholder">
-                    <span>Image unavailable</span>
-                  </div>
-                )}
+                <ShelterImage
+                  shelter={selectedShelter}
+                  className="shelter-detail-image"
+                  failed={Boolean(failedImageIds[selectedKey])}
+                  onError={() => markImageFailed(selectedKey)}
+                />
               </div>
 
               <div className="shelter-detail-content">
@@ -161,29 +193,18 @@ function ShelterList() {
           {!loading && !error && shelters.length > 0 && (
             <div className="shelter-grid">
               {shelters.map((shelter) => {
-                const image = getShelterImage(shelter);
+                const shelterKey = shelter.id ?? shelter.name;
 
                 return (
-                  <article className="shelter-card" key={shelter.id}>
+                  <article className="shelter-card" key={shelterKey}>
                     <div className="shelter-card-image-wrap">
-                      {image && !failedImageIds[shelter.id] ? (
-                        <img
-                          className="shelter-card-image"
-                          src={image}
-                          alt={shelter.name}
-                          loading="lazy"
-                          onError={() =>
-                            setFailedImageIds((current) => ({
-                              ...current,
-                              [shelter.id]: true,
-                            }))
-                          }
-                        />
-                      ) : (
-                        <div className="shelter-image-placeholder">
-                          <span>Image unavailable</span>
-                        </div>
-                      )}
+                      <ShelterImage
+                        shelter={shelter}
+                        className="shelter-card-image"
+                        loading="lazy"
+                        failed={Boolean(failedImageIds[shelterKey])}
+                        onError={() => markImageFailed(shelterKey)}
+                      />
                       <span className="shelter-status-tag">
                         {shelter.animals}
                       </span>
@@ -209,9 +230,10 @@ function ShelterList() {
                       <button
                         type="button"
                         className="paw-btn paw-btn--primary shelter-view-button"
-                        onClick={() =>
-                          setSelectedShelter({ ...shelter, image })
-                        }
+                        onClick={() => {
+                          setSelectedShelter(shelter);
+                          window.scrollTo(0, 0);
+                        }}
                       >
                         <span>View shelter</span>
                         <ArrowRight size={15} aria-hidden="true" />

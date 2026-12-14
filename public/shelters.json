@@ -1,45 +1,50 @@
-
 [
   {
     "id": 1,
     "name": "Happy Paws Shelter",
     "location": "Delhi",
     "animals": "45+ Animals",
-    "contact": "9876543901"
+    "contact": "9876543901",
+    "image": "/images/shelters/happy-paws-shelter.jpg"
   },
   {
     "id": 2,
     "name": "Hope Animal Care",
     "location": "Noida",
     "animals": "30+ Animals",
-    "contact": "9876543002"
+    "contact": "9876543002",
+    "image": "/images/shelters/hope-animal-care.jpg"
   },
   {
     "id": 3,
     "name": "Safe Haven NGO",
     "location": "Gurgaon",
     "animals": "60+ Animals",
-    "contact": "9876543103"
+    "contact": "9876543103",
+    "image": "/images/shelters/safe-haven-ngo.jpg"
   },
   {
     "id": 4,
     "name": "Paws Rescue Center",
     "location": "Yamunanagar",
     "animals": "25+ Animals",
-    "contact": "9876543204"
+    "contact": "9876543204",
+    "image": "/images/shelters/paws-rescue-center.jpg"
   },
   {
     "id": 5,
     "name": "Care For Paws",
     "location": "Jhansi",
     "animals": "25+ Animals",
-    "contact": "9876543205"
+    "contact": "9876543205",
+    "image": "/images/shelters/care-for-paws.jpg"
   },
   {
     "id": 6,
     "name": "Animal Hope Foundation",
     "location": "Chandigarh",
     "animals": "40+ Animals",
-    "contact": "9876543006"
+    "contact": "9876543006",
+    "image": "/images/shelters/animal-hope-foundation.jpg"
   }
 ]
